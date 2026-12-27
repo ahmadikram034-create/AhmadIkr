@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AhmadIkr Vault</title>
+  <title>AhmadInfo</title>
 
   <!-- Google Fonts: Chakra Petch (tajuk/butang sporty) & Inter (teks jelas) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,6 +37,7 @@
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
       padding-bottom: 48px;
+      overflow-x: hidden;
     }
 
     /* Bar Atas */
@@ -49,12 +50,12 @@
       border-bottom: 1px solid var(--border-dim);
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     .logo {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
       font-style: italic;
       text-transform: uppercase;
@@ -66,6 +67,135 @@
       color: var(--purple-bright);
     }
 
+    /* Butang Menu Top-Right */
+    .menu-btn {
+      background: transparent;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      border-radius: 6px;
+      padding: 7px 9px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transform: skewX(-10deg);
+      transition: all 0.15s ease;
+    }
+
+    .menu-btn:hover {
+      background: rgba(168, 85, 247, 0.15);
+      box-shadow: 0 0 12px var(--purple-glow);
+    }
+
+    .menu-btn span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--purple-bright);
+      transform: skewX(10deg);
+    }
+
+    /* Overlay & Sidebar Kanan */
+    .sidebar-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(2px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 30;
+    }
+
+    .sidebar-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -270px;
+      width: 260px;
+      height: 100vh;
+      background: #0c0c11;
+      border-left: 1.5px solid var(--purple);
+      box-shadow: -8px 0 30px rgba(0, 0, 0, 0.7);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: right 0.25s ease;
+      z-index: 40;
+    }
+
+    .sidebar.open {
+      right: 0;
+    }
+
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-dim);
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: #fff;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      color: #d4d4d8;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: skewX(-8deg);
+      transition: all 0.15s ease;
+    }
+
+    .nav-item span {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transform: skewX(8deg);
+    }
+
+    .nav-item:hover {
+      background: rgba(168, 85, 247, 0.12);
+      color: #fff;
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
+    .nav-item.active {
+      background: var(--purple);
+      color: #09090b;
+      border-color: var(--purple);
+      box-shadow: 0 0 14px var(--purple-glow);
+    }
+
     .container {
       max-width: 520px;
       margin: 0 auto;
@@ -75,7 +205,17 @@
       gap: 16px;
     }
 
-    /* Kad Status / Hero seperti dalam gambar */
+    .page-section {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .page-section.active {
+      display: flex;
+    }
+
+    /* Kad Status / Hero */
     .status-card {
       background:
         repeating-linear-gradient(
@@ -143,7 +283,7 @@
       line-height: 1.45;
     }
 
-    /* Kad Berbingkai Ungu (Action / Upload Card) */
+    /* Kad Berbingkai Ungu */
     .highlight-card {
       background: rgba(168, 85, 247, 0.05);
       border: 1.5px solid var(--purple);
@@ -200,7 +340,7 @@
       border-color: var(--purple);
     }
 
-    /* Butang Senget (Skewed) */
+    /* Butang Senget */
     .btn-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -236,13 +376,24 @@
       color: #09090b;
     }
 
+    .btn-skew.danger {
+      border-color: var(--danger);
+      color: #f87171;
+    }
+
     .btn-skew:hover {
       background: var(--purple-bright);
       color: #09090b;
       box-shadow: 0 0 14px var(--purple-glow);
     }
 
-    /* Kad Butiran / Senarai Dokumen */
+    .btn-skew.danger:hover {
+      background: var(--danger);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    /* Kad Butiran */
     .details-card {
       background: var(--surface);
       border: 1px solid var(--border-dim);
@@ -326,78 +477,200 @@
   </style>
 </head>
 <body>
+  <!-- Bar Atas -->
   <header class="topbar">
-    <div class="logo">AHMAD<span>IKR</span> VAULT</div>
-    <div class="status-label" style="margin:0;">LOKAL</div>
+    <div class="logo">AHMAD<span>INFO</span></div>
+    <button class="menu-btn" id="openSidebar" aria-label="Buka menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </header>
 
-  <main class="container">
-    <!-- Kad Status / Hero -->
-    <section class="status-card">
-      <div class="skew-icon">
-        <svg viewBox="0 0 24 24">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </div>
-      <div>
-        <div class="status-label">STATUS SIMPANAN</div>
-        <h1 class="status-title">SELAMAT</h1>
-        <p class="status-desc">
-          Simpanan digital peribadi untuk PDF IC, surat beranak, lesen dan sijil. Semua fail disimpan terus di pelayar peranti ini.
-        </p>
-      </div>
-    </section>
+  <!-- Overlay & Sidebar Kanan -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo" style="font-size:1.15rem;">AHMAD<span>INFO</span></div>
+      <button class="close-btn" id="closeSidebar" aria-label="Tutup menu">&times;</button>
+    </div>
+    <button class="nav-item active" data-target="home">
+      <span>Home</span>
+    </button>
+    <button class="nav-item" data-target="memories">
+      <span>Memories</span>
+    </button>
+    <button class="nav-item" data-target="setting">
+      <span>Setting</span>
+    </button>
+  </aside>
 
-    <!-- Kad Berbingkai Ungu: Tambah Dokumen -->
-    <section class="highlight-card">
-      <div class="highlight-header">
-        <strong>+ Muat Naik Dokumen:</strong> pilih fail PDF atau gambar untuk disimpan.
-      </div>
-      <form id="uploadForm">
-        <div class="form-group">
-          <label for="docTitle">Nama Dokumen</label>
-          <input type="text" id="docTitle" placeholder="Contoh: Salinan IC Depan Belakang" required />
+  <main class="container">
+    <!-- TAB 1: HOME -->
+    <div class="page-section active" id="page-home">
+      <section class="status-card">
+        <div class="skew-icon">
+          <svg viewBox="0 0 24 24">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
         </div>
-        <div class="form-group">
-          <label for="docCategory">Kategori</label>
-          <select id="docCategory">
-            <option value="Pengenalan Diri">Pengenalan Diri (IC / Pasport)</option>
-            <option value="Keluarga">Surat Beranak / Keluarga</option>
-            <option value="Pendidikan">Sijil / Transkrip</option>
-            <option value="Kenderaan">Lesen / Geran / Roadtax</option>
+        <div>
+          <div class="status-label">STATUS SIMPANAN</div>
+          <h1 class="status-title">SELAMAT</h1>
+          <p class="status-desc">
+            Simpanan digital peribadi untuk PDF IC, surat beranak, lesen dan sijil. Semua fail disimpan terus di pelayar peranti ini.
+          </p>
+        </div>
+      </section>
+
+      <section class="highlight-card">
+        <div class="highlight-header">
+          <strong>+ Muat Naik Dokumen:</strong> pilih fail PDF atau gambar untuk disimpan.
+        </div>
+        <form id="uploadForm">
+          <div class="form-group">
+            <label for="docTitle">Nama Dokumen</label>
+            <input type="text" id="docTitle" placeholder="Contoh: Salinan IC Depan Belakang" required />
+          </div>
+          <div class="form-group">
+            <label for="docCategory">Kategori</label>
+            <select id="docCategory">
+              <option value="Pengenalan Diri">Pengenalan Diri (IC / Pasport)</option>
+              <option value="Keluarga">Surat Beranak / Keluarga</option>
+              <option value="Pendidikan">Sijil / Transkrip</option>
+              <option value="Kenderaan">Lesen / Geran / Roadtax</option>
+              <option value="Lain-lain">Lain-lain</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="docFile">Fail PDF / Gambar</label>
+            <input type="file" id="docFile" accept=".pdf,image/*" required />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-skew primary"><span>Simpan Dokumen</span></button>
+            <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Butiran Dokumen</h2>
+          <select id="filterCategory" style="width:auto; padding:6px 10px; font-size:0.78rem;">
+            <option value="Semua">Semua</option>
+            <option value="Pengenalan Diri">Pengenalan Diri</option>
+            <option value="Keluarga">Keluarga</option>
+            <option value="Pendidikan">Pendidikan</option>
+            <option value="Kenderaan">Kenderaan</option>
             <option value="Lain-lain">Lain-lain</option>
           </select>
         </div>
-        <div class="form-group">
-          <label for="docFile">Fail PDF / Gambar</label>
-          <input type="file" id="docFile" accept=".pdf,image/*" required />
-        </div>
-        <div class="btn-row">
-          <button type="submit" class="btn-skew primary"><span>Simpan Dokumen</span></button>
-          <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
-        </div>
-      </form>
-    </section>
+        <div id="docList"></div>
+      </section>
+    </div>
 
-    <!-- Kad Butiran / Senarai Dokumen -->
-    <section class="details-card">
-      <div class="details-header">
-        <h2 class="details-title">Butiran Dokumen</h2>
-        <select id="filterCategory" style="width:auto; padding:6px 10px; font-size:0.78rem;">
-          <option value="Semua">Semua</option>
-          <option value="Pengenalan Diri">Pengenalan Diri</option>
-          <option value="Keluarga">Keluarga</option>
-          <option value="Pendidikan">Pendidikan</option>
-          <option value="Kenderaan">Kenderaan</option>
-          <option value="Lain-lain">Lain-lain</option>
-        </select>
-      </div>
-      <div id="docList"></div>
-    </section>
+    <!-- TAB 2: MEMORIES -->
+    <div class="page-section" id="page-memories">
+      <section class="status-card">
+        <div class="skew-icon">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+        </div>
+        <div>
+          <div class="status-label">RUANG KENANGAN</div>
+          <h1 class="status-title">MEMORIES</h1>
+          <p class="status-desc">
+            Tempat khas untuk simpan gambar kenangan, nota penting, atau momen yang anda nak rujuk semula bila-bila masa.
+          </p>
+        </div>
+      </section>
+
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Senarai Kenangan</h2>
+        </div>
+        <div class="empty-state">
+          Belum ada kenangan ditambah. Anda boleh muat naik gambar atau tambah fungsi galeri di sini nanti.
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 3: SETTING -->
+    <div class="page-section" id="page-setting">
+      <section class="status-card">
+        <div class="skew-icon">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="status-label">TETAPAN APLIKASI</div>
+          <h1 class="status-title">SETTING</h1>
+          <p class="status-desc">
+            Urus storan lokal pelayar anda. Semua dokumen buat masa ini disimpan dalam IndexedDB peranti ini sahaja.
+          </p>
+        </div>
+      </section>
+
+      <section class="details-card">
+        <div class="details-row">
+          <div>
+            <div class="doc-name">Jenis Storan</div>
+            <div class="doc-meta">IndexedDB (Lokal Browser)</div>
+          </div>
+          <div class="status-label" style="margin:0;">AKTIF</div>
+        </div>
+        <div class="details-row">
+          <div>
+            <div class="doc-name">Jumlah Dokumen</div>
+            <div class="doc-meta" id="docCountText">0 fail tersimpan</div>
+          </div>
+        </div>
+        <div style="margin-top:16px;">
+          <button class="btn-skew danger" onclick="clearAllDocs()">
+            <span>Padam Semua Dokumen</span>
+          </button>
+        </div>
+      </section>
+    </div>
   </main>
 
   <script>
-    const DB_NAME = 'AhmadIkrVaultDB';
+    // --- Kawalan Sidebar & Navigasi Tab ---
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    const openBtn = document.getElementById('openSidebar');
+    const closeBtn = document.getElementById('closeSidebar');
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page-section');
+
+    function toggleSidebar(show) {
+      sidebar.classList.toggle('open', show);
+      overlay.classList.toggle('open', show);
+    }
+
+    openBtn.addEventListener('click', () => toggleSidebar(true));
+    closeBtn.addEventListener('click', () => toggleSidebar(false));
+    overlay.addEventListener('click', () => toggleSidebar(false));
+
+    navItems.forEach(item => {
+      item.addEventListener('click', () => {
+        const target = item.dataset.target;
+        navItems.forEach(n => n.classList.remove('active'));
+        item.classList.add('active');
+
+        pages.forEach(p => p.classList.remove('active'));
+        document.getElementById(`page-${target}`).classList.add('active');
+        toggleSidebar(false);
+      });
+    });
+
+    // --- IndexedDB Storan Lokal ---
+    const DB_NAME = 'AhmadInfoDB';
     const STORE_NAME = 'documents';
     let db;
 
@@ -426,12 +699,16 @@
 
     function renderDocuments() {
       const listEl = document.getElementById('docList');
+      const countEl = document.getElementById('docCountText');
       const filter = document.getElementById('filterCategory').value;
       const tx = db.transaction(STORE_NAME, 'readonly');
       const req = tx.objectStore(STORE_NAME).getAll();
 
       req.onsuccess = () => {
-        const docs = req.result
+        const allDocs = req.result;
+        if (countEl) countEl.textContent = `${allDocs.length} fail tersimpan`;
+
+        const docs = allDocs
           .filter(d => filter === 'Semua' || d.category === filter)
           .sort((a, b) => b.createdAt - a.createdAt);
 
@@ -521,6 +798,13 @@
       if (!confirm('Padam dokumen ini dari simpanan?')) return;
       const tx = db.transaction(STORE_NAME, 'readwrite');
       tx.objectStore(STORE_NAME).delete(id);
+      tx.oncomplete = renderDocuments;
+    };
+
+    window.clearAllDocs = function() {
+      if (!confirm('Pasti nak padam SEMUA dokumen dari simpanan lokal ini?')) return;
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).clear();
       tx.oncomplete = renderDocuments;
     };
 
