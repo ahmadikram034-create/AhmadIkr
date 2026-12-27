@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AhmadInfo</title>
 
-  <!-- Google Fonts: Chakra Petch & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -15,7 +14,6 @@
       --bg: #070709;
       --surface: #0f0f13;
       --surface-grad: linear-gradient(145deg, rgba(168, 85, 247, 0.14) 0%, rgba(15, 15, 19, 0.96) 65%);
-      --border: rgba(168, 85, 247, 0.55);
       --border-dim: rgba(255, 255, 255, 0.08);
       --purple: #a855f7;
       --purple-bright: #c084fc;
@@ -25,11 +23,7 @@
       --danger: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       background-color: var(--bg);
@@ -40,7 +34,6 @@
       overflow-x: hidden;
     }
 
-    /* Bar Atas */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -64,9 +57,7 @@
       cursor: pointer;
     }
 
-    .logo span {
-      color: var(--purple-bright);
-    }
+    .logo span { color: var(--purple-bright); }
 
     .menu-btn {
       background: transparent;
@@ -78,12 +69,6 @@
       flex-direction: column;
       gap: 4px;
       transform: skewX(-10deg);
-      transition: all 0.15s ease;
-    }
-
-    .menu-btn:hover {
-      background: rgba(168, 85, 247, 0.15);
-      box-shadow: 0 0 12px var(--purple-glow);
     }
 
     .menu-btn span {
@@ -94,7 +79,6 @@
       transform: skewX(10deg);
     }
 
-    /* Sidebar Kanan */
     .sidebar-overlay {
       position: fixed;
       inset: 0;
@@ -106,10 +90,7 @@
       z-index: 30;
     }
 
-    .sidebar-overlay.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .sidebar-overlay.open { opacity: 1; pointer-events: auto; }
 
     .sidebar {
       position: fixed;
@@ -128,9 +109,7 @@
       z-index: 40;
     }
 
-    .sidebar.open {
-      right: 0;
-    }
+    .sidebar.open { right: 0; }
 
     .sidebar-header {
       display: flex;
@@ -165,22 +144,10 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       cursor: pointer;
-      display: flex;
-      align-items: center;
       transform: skewX(-8deg);
-      transition: all 0.15s ease;
     }
 
-    .nav-item span {
-      display: inline-flex;
-      transform: skewX(8deg);
-    }
-
-    .nav-item:hover {
-      background: rgba(168, 85, 247, 0.12);
-      color: #fff;
-      border-color: rgba(168, 85, 247, 0.35);
-    }
+    .nav-item span { display: inline-flex; transform: skewX(8deg); }
 
     .nav-item.active {
       background: var(--purple);
@@ -198,15 +165,8 @@
       gap: 16px;
     }
 
-    .page-section {
-      display: none;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .page-section.active {
-      display: flex;
-    }
+    .page-section { display: none; flex-direction: column; gap: 16px; }
+    .page-section.active { display: flex; }
 
     .status-card {
       background:
@@ -225,7 +185,6 @@
       display: flex;
       gap: 16px;
       align-items: flex-start;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
     .skew-icon {
@@ -271,39 +230,23 @@
       word-break: break-word;
     }
 
-    .status-desc {
-      font-size: 0.85rem;
-      color: #d4d4d8;
-      line-height: 1.45;
-    }
+    .status-desc { font-size: 0.85rem; color: #d4d4d8; line-height: 1.45; }
 
     .highlight-card {
       background: rgba(168, 85, 247, 0.05);
       border: 1.5px solid var(--purple);
       border-radius: 12px;
       padding: 18px;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.12);
     }
 
-    .highlight-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      font-size: 0.88rem;
-      color: #e4e4e7;
-    }
-
+    .highlight-header { margin-bottom: 14px; font-size: 0.88rem; color: #e4e4e7; }
     .highlight-header strong {
       color: var(--purple-bright);
       font-family: 'Chakra Petch', sans-serif;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
-    .form-group {
-      margin-bottom: 12px;
-    }
+    .form-group { margin-bottom: 12px; }
 
     label {
       display: block;
@@ -314,11 +257,7 @@
       letter-spacing: 0.04em;
     }
 
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    select,
-    input[type="file"] {
+    input[type="text"], input[type="file"] {
       width: 100%;
       background: #0a0a0e;
       color: var(--text);
@@ -326,21 +265,12 @@
       border-radius: 8px;
       padding: 10px 12px;
       font-size: 0.875rem;
-      font-family: 'Inter', sans-serif;
       outline: none;
     }
 
-    input:focus,
-    select:focus {
-      border-color: var(--purple);
-    }
+    input:focus { border-color: var(--purple); }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 
     .btn-skew {
       width: 100%;
@@ -356,42 +286,12 @@
       font-style: italic;
       font-size: 0.86rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      transition: all 0.15s ease;
     }
 
-    .btn-skew span {
-      display: inline-block;
-      transform: skewX(10deg);
-    }
+    .btn-skew span { display: inline-block; transform: skewX(10deg); }
+    .btn-skew.primary { background: var(--purple); color: #09090b; }
 
-    .btn-skew.primary {
-      background: var(--purple);
-      color: #09090b;
-    }
-
-    .btn-skew.danger {
-      border-color: var(--danger);
-      color: #f87171;
-    }
-
-    .btn-skew:hover {
-      background: var(--purple-bright);
-      color: #09090b;
-      box-shadow: 0 0 14px var(--purple-glow);
-    }
-
-    .btn-skew.danger:hover {
-      background: var(--danger);
-      color: #fff;
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
-    }
-
-    .family-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .family-grid { display: flex; flex-direction: column; gap: 10px; }
 
     .family-card {
       background: #121218;
@@ -403,13 +303,6 @@
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .family-card:hover {
-      background: rgba(168, 85, 247, 0.1);
-      border-color: var(--purple);
-      transform: translateX(3px);
     }
 
     .family-nick {
@@ -421,11 +314,7 @@
       color: #fff;
     }
 
-    .family-role {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .family-role { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
 
     .family-arrow {
       font-family: 'Chakra Petch', sans-serif;
@@ -433,7 +322,6 @@
       font-weight: 700;
       color: var(--purple-bright);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     .details-card {
@@ -457,7 +345,6 @@
       font-weight: 700;
       font-style: italic;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
     .details-row {
@@ -469,36 +356,13 @@
       gap: 12px;
     }
 
-    .details-row:last-child {
-      border-bottom: none;
-    }
+    .details-row:last-child { border-bottom: none; }
 
-    .doc-name {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 2px;
-      word-break: break-word;
-    }
+    .doc-name { font-size: 0.92rem; font-weight: 600; color: #fff; margin-bottom: 2px; word-break: break-word; }
+    .doc-meta { font-size: 0.76rem; color: var(--muted); }
+    .info-value { font-size: 0.92rem; font-weight: 600; color: #fff; text-align: right; word-break: break-word; }
 
-    .doc-meta {
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-
-    .info-value {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #fff;
-      text-align: right;
-      word-break: break-word;
-    }
-
-    .mini-actions {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
+    .mini-actions { display: flex; gap: 6px; flex-shrink: 0; }
 
     .mini-btn {
       background: #18181f;
@@ -514,22 +378,11 @@
       text-decoration: none;
     }
 
-    .mini-btn.danger {
-      color: #f87171;
-      border-color: rgba(239, 68, 68, 0.35);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 24px 10px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
+    .mini-btn.danger { color: #f87171; border-color: rgba(239, 68, 68, 0.35); }
+    .empty-state { text-align: center; padding: 24px 10px; color: var(--muted); font-size: 0.85rem; }
 
     .back-btn {
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
       background: transparent;
       border: 1px solid var(--border-dim);
       color: var(--purple-bright);
@@ -543,26 +396,17 @@
       align-self: flex-start;
     }
 
-    .toast {
-      font-size: 0.82rem;
-      color: var(--purple-bright);
-      margin-top: 10px;
-      min-height: 18px;
-    }
+    .toast { font-size: 0.82rem; color: var(--purple-bright); margin-top: 10px; min-height: 18px; }
   </style>
 </head>
 <body>
-  <!-- Bar Atas -->
   <header class="topbar">
     <div class="logo" id="logoHome">AHMAD<span>INFO</span></div>
     <button class="menu-btn" id="openSidebar" aria-label="Buka menu">
-      <span></span>
-      <span></span>
-      <span></span>
+      <span></span><span></span><span></span>
     </button>
   </header>
 
-  <!-- Overlay & Sidebar Kanan -->
   <div class="sidebar-overlay" id="sidebarOverlay"></div>
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-header">
@@ -575,45 +419,8 @@
   </aside>
 
   <main class="container">
-    <!-- SKRIN LOG MASUK (Jika belum login) -->
-    <div class="page-section active" id="page-auth">
-      <section class="status-card">
-        <div class="skew-icon">
-          <svg viewBox="0 0 24 24">
-            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-          </svg>
-        </div>
-        <div>
-          <div class="status-label">FIREBASE CLOUD SYNC</div>
-          <h1 class="status-title">LOG MASUK</h1>
-          <p class="status-desc">
-            Log masuk dengan e-mel anda supaya profil keluarga dan PDF tersimpan &amp; sync di semua peranti.
-          </p>
-        </div>
-      </section>
-
-      <section class="highlight-card">
-        <form id="authForm">
-          <div class="form-group">
-            <label for="authEmail">E-mel</label>
-            <input type="email" id="authEmail" placeholder="nama@email.com" required />
-          </div>
-          <div class="form-group">
-            <label for="authPassword">Kata Laluan</label>
-            <input type="password" id="authPassword" placeholder="Minimum 6 aksara" required />
-          </div>
-          <div class="btn-row">
-            <button type="submit" class="btn-skew primary"><span>Log Masuk</span></button>
-            <button type="button" class="btn-skew" id="registerBtn"><span>Daftar Baru</span></button>
-          </div>
-          <div class="toast" id="authMessage"></div>
-        </form>
-      </section>
-    </div>
-
-    <!-- TAB 1: HOME -->
-    <div class="page-section" id="page-home">
+    <!-- HOME -->
+    <div class="page-section active" id="page-home">
       <section class="status-card">
         <div class="skew-icon">
           <svg viewBox="0 0 24 24">
@@ -627,7 +434,7 @@
           <div class="status-label">SENARAI KELUARGA</div>
           <h1 class="status-title">AHLI KELUARGA</h1>
           <p class="status-desc">
-            Tekan mana-mana nama untuk lihat nama penuh, no. IC, dan PDF dokumen mereka.
+            Tekan nama keluarga untuk lihat nama penuh, no. IC, dan PDF dokumen mereka di mana-mana peranti.
           </p>
         </div>
       </section>
@@ -642,23 +449,23 @@
 
       <section class="highlight-card" id="addMemberCard" style="display:none;">
         <div class="highlight-header">
-          <strong>+ Tambah Ahli Keluarga:</strong> simpan ke Firestore.
+          <strong>+ Tambah Ahli Keluarga:</strong> simpan terus ke Firebase.
         </div>
         <form id="addMemberForm">
           <div class="form-group">
-            <label for="memberNick">Nama Panggilan (Paparan Home)</label>
+            <label for="memberNick">Nama Panggilan</label>
             <input type="text" id="memberNick" placeholder="Contoh: Ayah / Ibu / Ikram" required />
           </div>
           <div class="form-group">
-            <label for="memberFullName">Nama Penuh (Seperti IC)</label>
-            <input type="text" id="memberFullName" placeholder="Contoh: Ahmad Ikram bin Mohd Azahar" required />
+            <label for="memberFullName">Nama Penuh</label>
+            <input type="text" id="memberFullName" placeholder="Nama seperti dalam IC" required />
           </div>
           <div class="form-group">
-            <label for="memberIC">No. Kad Pengenalan (IC)</label>
+            <label for="memberIC">No. IC</label>
             <input type="text" id="memberIC" placeholder="Contoh: 050101-03-1234" required />
           </div>
           <div class="form-group">
-            <label for="memberRelation">Hubungan / Peranan</label>
+            <label for="memberRelation">Hubungan</label>
             <input type="text" id="memberRelation" placeholder="Contoh: Diri Sendiri / Bapa / Ibu" />
           </div>
           <div class="btn-row">
@@ -734,7 +541,7 @@
       </section>
     </div>
 
-    <!-- TAB 2: MEMORIES -->
+    <!-- MEMORIES -->
     <div class="page-section" id="page-memories">
       <section class="status-card">
         <div class="skew-icon">
@@ -755,7 +562,7 @@
       </section>
     </div>
 
-    <!-- TAB 3: SETTING -->
+    <!-- SETTING -->
     <div class="page-section" id="page-setting">
       <section class="status-card">
         <div class="skew-icon">
@@ -765,9 +572,9 @@
           </svg>
         </div>
         <div>
-          <div class="status-label">TETAPAN AKAUN</div>
+          <div class="status-label">TETAPAN VAULT</div>
           <h1 class="status-title">SETTING</h1>
-          <p class="status-desc" id="userEmailText">Belum log masuk</p>
+          <p class="status-desc">Mod tanpa login • Sync ikut Vault ID di Firebase.</p>
         </div>
       </section>
 
@@ -777,10 +584,13 @@
             <div class="doc-name">Projek Firebase</div>
             <div class="doc-meta">ahmadinfo-baf9f</div>
           </div>
-          <div class="status-label" style="margin:0;">CLOUD</div>
+          <div class="status-label" style="margin:0;">AKTIF</div>
         </div>
-        <div style="margin-top:16px;">
-          <button class="btn-skew danger" id="logoutBtn"><span>Log Keluar</span></button>
+        <div class="details-row">
+          <div>
+            <div class="doc-name">Vault ID</div>
+            <div class="doc-meta">ahmadinfo-shared-vault</div>
+          </div>
         </div>
       </section>
     </div>
@@ -789,30 +599,10 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
-      getAuth,
-      onAuthStateChanged,
-      signInWithEmailAndPassword,
-      createUserWithEmailAndPassword,
-      signOut
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import {
-      getFirestore,
-      collection,
-      addDoc,
-      getDocs,
-      doc,
-      getDoc,
-      deleteDoc,
-      query,
-      where,
-      orderBy
+      getFirestore, collection, addDoc, getDocs, doc, getDoc, deleteDoc, query, where, orderBy
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
     import {
-      getStorage,
-      ref,
-      uploadBytes,
-      getDownloadURL,
-      deleteObject
+      getStorage, ref, uploadBytes, getDownloadURL, deleteObject
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
     const firebaseConfig = {
@@ -823,17 +613,15 @@
       messagingSenderId: "441164014876",
       appId: "1:441164014876:web:44704c76fdb62797de06d9",
       measurementId: "G-0KVWZ5VX4K"
-    };
+    }; //[cite: 6]
 
+    const VAULT_ID = "ahmadinfo-shared-vault";
     const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
     const db = getFirestore(app);
     const storage = getStorage(app);
 
-    let currentUser = null;
     let activeMemberId = null;
 
-    // Sidebar & Navigasi
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
     const navItems = document.querySelectorAll('.nav-item');
@@ -852,76 +640,19 @@
       });
     }
 
-    document.getElementById('openSidebar').addEventListener('click', () => {
-      if (!currentUser) return;
-      toggleSidebar(true);
-    });
+    document.getElementById('openSidebar').addEventListener('click', () => toggleSidebar(true));
     document.getElementById('closeSidebar').addEventListener('click', () => toggleSidebar(false));
     overlay.addEventListener('click', () => toggleSidebar(false));
-    document.getElementById('logoHome').addEventListener('click', () => {
-      if (currentUser) showPage('home');
-    });
+    document.getElementById('logoHome').addEventListener('click', () => showPage('home'));
     document.getElementById('backToHomeBtn').addEventListener('click', () => showPage('home'));
 
     navItems.forEach(item => {
       item.addEventListener('click', () => {
-        if (!currentUser) return;
         showPage(item.dataset.target);
         toggleSidebar(false);
       });
     });
 
-    // Auth
-    const authMsg = document.getElementById('authMessage');
-    document.getElementById('authForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      authMsg.textContent = 'Sedang log masuk...';
-      try {
-        await signInWithEmailAndPassword(
-          auth,
-          document.getElementById('authEmail').value.trim(),
-          document.getElementById('authPassword').value
-        );
-        authMsg.textContent = '';
-      } catch (err) {
-        authMsg.textContent = err.message;
-      }
-    });
-
-    document.getElementById('registerBtn').addEventListener('click', async () => {
-      const email = document.getElementById('authEmail').value.trim();
-      const pass = document.getElementById('authPassword').value;
-      if (!email || pass.length < 6) {
-        authMsg.textContent = 'Masukkan e-mel dan kata laluan (min 6 aksara).';
-        return;
-      }
-      authMsg.textContent = 'Mendaftar akaun...';
-      try {
-        await createUserWithEmailAndPassword(auth, email, pass);
-        authMsg.textContent = '';
-      } catch (err) {
-        authMsg.textContent = err.message;
-      }
-    });
-
-    document.getElementById('logoutBtn').addEventListener('click', async () => {
-      await signOut(auth);
-      toggleSidebar(false);
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      currentUser = user;
-      if (!user) {
-        document.getElementById('userEmailText').textContent = 'Belum log masuk';
-        showPage('auth');
-        return;
-      }
-      document.getElementById('userEmailText').textContent = `Akaun aktif: ${user.email}`;
-      showPage('home');
-      await renderFamilyList();
-    });
-
-    // Ahli Keluarga (Firestore)
     const addMemberCard = document.getElementById('addMemberCard');
     document.getElementById('toggleAddMemberBtn').addEventListener('click', () => {
       addMemberCard.style.display = addMemberCard.style.display === 'none' ? 'block' : 'none';
@@ -930,23 +661,17 @@
       addMemberCard.style.display = 'none';
     });
 
-    function membersCol() {
-      return collection(db, 'users', currentUser.uid, 'members');
-    }
-
-    function docsCol() {
-      return collection(db, 'users', currentUser.uid, 'documents');
-    }
+    const membersCol = () => collection(db, 'vaults', VAULT_ID, 'members');
+    const docsCol = () => collection(db, 'vaults', VAULT_ID, 'documents');
 
     async function renderFamilyList() {
-      if (!currentUser) return;
       const listEl = document.getElementById('familyList');
       const [mSnap, dSnap] = await Promise.all([
         getDocs(query(membersCol(), orderBy('createdAt', 'desc'))),
         getDocs(docsCol())
       ]);
-
       const docs = dSnap.docs.map(d => d.data());
+
       if (mSnap.empty) {
         listEl.innerHTML = '<div class="empty-state">Belum ada nama keluarga. Tekan <strong>+ Tambah Ahli</strong>.</div>';
         return;
@@ -972,7 +697,6 @@
 
     document.getElementById('addMemberForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser) return;
       await addDoc(membersCol(), {
         nick: document.getElementById('memberNick').value.trim(),
         fullName: document.getElementById('memberFullName').value.trim(),
@@ -987,7 +711,7 @@
 
     async function openMemberProfile(memberId) {
       activeMemberId = memberId;
-      const snap = await getDoc(doc(db, 'users', currentUser.uid, 'members', memberId));
+      const snap = await getDoc(doc(db, 'vaults', VAULT_ID, 'members', memberId));
       if (!snap.exists()) return;
       const m = snap.data();
 
@@ -1010,7 +734,7 @@
     });
 
     document.getElementById('deleteMemberBtn').addEventListener('click', async () => {
-      if (!activeMemberId || !currentUser) return;
+      if (!activeMemberId) return;
       if (!confirm('Padam profil ini bersama semua dokumen di cloud?')) return;
 
       const qDocs = await getDocs(query(docsCol(), where('memberId', '==', activeMemberId)));
@@ -1019,9 +743,9 @@
         if (data.storagePath) {
           try { await deleteObject(ref(storage, data.storagePath)); } catch (_) {}
         }
-        await deleteDoc(doc(db, 'users', currentUser.uid, 'documents', d.id));
+        await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', d.id));
       }
-      await deleteDoc(doc(db, 'users', currentUser.uid, 'members', activeMemberId));
+      await deleteDoc(doc(db, 'vaults', VAULT_ID, 'members', activeMemberId));
       activeMemberId = null;
       await renderFamilyList();
       showPage('home');
@@ -1035,7 +759,7 @@
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
       if (docs.length === 0) {
-        listEl.innerHTML = '<div class="empty-state">Belum ada PDF atau gambar di cloud untuk ahli ini.</div>';
+        listEl.innerHTML = '<div class="empty-state">Belum ada PDF atau gambar untuk ahli ini.</div>';
         return;
       }
 
@@ -1061,7 +785,7 @@
           if (path) {
             try { await deleteObject(ref(storage, path)); } catch (_) {}
           }
-          await deleteDoc(doc(db, 'users', currentUser.uid, 'documents', docId));
+          await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', docId));
           await renderMemberDocs(activeMemberId);
           await renderFamilyList();
         });
@@ -1071,16 +795,16 @@
 
     document.getElementById('uploadDocForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!currentUser || !activeMemberId) return;
+      if (!activeMemberId) return;
       const title = document.getElementById('docTitle').value.trim();
       const file = document.getElementById('docFile').files[0];
       if (!file) return;
 
       const statusEl = document.getElementById('uploadStatus');
-      statusEl.textContent = 'Sedang muat naik ke Firebase Storage...';
+      statusEl.textContent = 'Sedang muat naik...';
 
       try {
-        const storagePath = `users/${currentUser.uid}/${activeMemberId}/${Date.now()}_${file.name}`;
+        const storagePath = `vaults/${VAULT_ID}/${activeMemberId}/${Date.now()}_${file.name}`;
         const storageRef = ref(storage, storagePath);
         await uploadBytes(storageRef, file);
         const url = await getDownloadURL(storageRef);
@@ -1096,7 +820,7 @@
         });
 
         e.target.reset();
-        statusEl.textContent = 'Berjaya disimpan ke cloud!';
+        statusEl.textContent = 'Berjaya disimpan!';
         setTimeout(() => statusEl.textContent = '', 2500);
         await renderMemberDocs(activeMemberId);
         await renderFamilyList();
@@ -1104,6 +828,8 @@
         statusEl.textContent = `Ralat: ${err.message}`;
       }
     });
+
+    renderFamilyList();
   </script>
 </body>
 </html>
