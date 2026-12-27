@@ -3,23 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AhmadIkr — Peti Dokumen Peribadi</title>
+  <title>AhmadIkr Vault</title>
 
-  <!-- Google Font: Poppins (menyerupai font dalam gambar) -->
+  <!-- Google Fonts: Chakra Petch (tajuk/butang sporty) & Inter (teks jelas) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-hover: #263449;
-      --border: #334155;
+      --bg: #070709;
+      --surface: #0f0f13;
+      --surface-grad: linear-gradient(145deg, rgba(168, 85, 247, 0.14) 0%, rgba(15, 15, 19, 0.96) 65%);
+      --border: rgba(168, 85, 247, 0.55);
+      --border-dim: rgba(255, 255, 255, 0.08);
+      --purple: #a855f7;
+      --purple-bright: #c084fc;
+      --purple-glow: rgba(168, 85, 247, 0.25);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #2563eb;
+      --muted: #a1a1aa;
       --danger: #ef4444;
     }
 
@@ -27,241 +29,362 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Poppins', sans-serif;
     }
 
     body {
       background-color: var(--bg);
       color: var(--text);
+      font-family: 'Inter', sans-serif;
       min-height: 100vh;
-      padding: 24px 16px 48px;
+      padding-bottom: 48px;
     }
 
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
-
-    header {
+    /* Bar Atas */
+    .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 28px;
+      padding: 14px 18px;
+      background: #0a0a0d;
+      border-bottom: 1px solid var(--border-dim);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
 
-    .brand h1 {
-      font-size: 1.5rem;
+    .logo {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.35rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #fff;
     }
 
-    .brand p {
-      font-size: 0.875rem;
-      color: var(--muted);
+    .logo span {
+      color: var(--purple-bright);
     }
 
-    .badge {
-      background: rgba(59, 130, 246, 0.15);
-      color: #60a5fa;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 500;
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+    /* Kad Status / Hero seperti dalam gambar */
+    .status-card {
+      background:
+        repeating-linear-gradient(
+          -55deg,
+          transparent,
+          transparent 18px,
+          rgba(168, 85, 247, 0.04) 18px,
+          rgba(168, 85, 247, 0.04) 36px
+        ),
+        var(--surface-grad);
+      border: 1px solid var(--border-dim);
+      border-top: 2px solid var(--purple);
+      border-radius: 12px;
       padding: 20px;
-      margin-bottom: 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
     }
 
-    .card h2 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-bottom: 14px;
+    .skew-icon {
+      min-width: 58px;
+      height: 58px;
+      background: var(--purple);
+      border-radius: 10px;
+      transform: skewX(-10deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--purple-glow);
     }
 
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
+    .skew-icon svg {
+      transform: skewX(10deg);
+      width: 28px;
+      height: 28px;
+      stroke: #09090b;
+      stroke-width: 3;
+      fill: none;
+    }
+
+    .status-label {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--purple-bright);
+      margin-bottom: 2px;
+    }
+
+    .status-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      font-style: italic;
+      line-height: 1.05;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .status-desc {
+      font-size: 0.85rem;
+      color: #d4d4d8;
+      line-height: 1.45;
+    }
+
+    /* Kad Berbingkai Ungu (Action / Upload Card) */
+    .highlight-card {
+      background: rgba(168, 85, 247, 0.05);
+      border: 1.5px solid var(--purple);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.12);
+    }
+
+    .highlight-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 14px;
+      font-size: 0.9rem;
+      color: #e4e4e7;
+    }
+
+    .highlight-header strong {
+      color: var(--purple-bright);
+      font-family: 'Chakra Petch', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     input[type="text"],
     select,
     input[type="file"] {
       width: 100%;
-      background: var(--bg);
+      background: #0a0a0e;
       color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      border: 1px solid #27272a;
+      border-radius: 8px;
       padding: 10px 12px;
       font-size: 0.875rem;
+      font-family: 'Inter', sans-serif;
       outline: none;
     }
 
     input[type="text"]:focus,
     select:focus {
-      border-color: var(--primary);
+      border-color: var(--purple);
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: none;
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: var(--surface-hover);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .doc-list {
+    /* Butang Senget (Skewed) */
+    .btn-row {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
     }
 
-    .doc-item {
-      background: var(--bg);
-      border: 1px solid var(--border);
+    .btn-skew {
+      width: 100%;
+      background: transparent;
+      color: var(--purple-bright);
+      border: 1.5px solid var(--purple);
+      border-radius: 6px;
+      padding: 11px 12px;
+      transform: skewX(-10deg);
+      cursor: pointer;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-style: italic;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: all 0.15s ease;
+    }
+
+    .btn-skew span {
+      display: inline-block;
+      transform: skewX(10deg);
+    }
+
+    .btn-skew.primary {
+      background: var(--purple);
+      color: #09090b;
+    }
+
+    .btn-skew:hover {
+      background: var(--purple-bright);
+      color: #09090b;
+      box-shadow: 0 0 14px var(--purple-glow);
+    }
+
+    /* Kad Butiran / Senarai Dokumen */
+    .details-card {
+      background: var(--surface);
+      border: 1px solid var(--border-dim);
       border-radius: 12px;
-      padding: 16px;
+      padding: 18px;
+    }
+
+    .details-header {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .details-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .details-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-dim);
       gap: 12px;
     }
 
-    .doc-title {
-      font-size: 0.95rem;
+    .details-row:last-child {
+      border-bottom: none;
+    }
+
+    .doc-name {
+      font-size: 0.92rem;
       font-weight: 600;
-      margin-bottom: 4px;
+      color: #fff;
+      margin-bottom: 2px;
       word-break: break-word;
     }
 
     .doc-meta {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
-    .doc-actions {
+    .mini-actions {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .doc-actions .btn {
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      flex: 1;
+    .mini-btn {
+      background: #18181f;
+      color: var(--purple-bright);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.72rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .mini-btn.danger {
+      color: #f87171;
+      border-color: rgba(239, 68, 68, 0.35);
     }
 
     .empty-state {
       text-align: center;
-      padding: 36px 16px;
+      padding: 24px 10px;
       color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 10px;
+      font-size: 0.85rem;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">
-        <h1>AhmadIkr Vault</h1>
-        <p>Simpanan dokumen penting peribadi (IC, Surat Beranak, Lesen &amp; Sijil)</p>
-      </div>
-      <span class="badge">Simpanan Lokal Browser</span>
-    </header>
+  <header class="topbar">
+    <div class="logo">AHMAD<span>IKR</span> VAULT</div>
+    <div class="status-label" style="margin:0;">LOKAL</div>
+  </header>
 
-    <!-- Bahagian Tambah Dokumen -->
-    <section class="card">
-      <h2>Tambah Dokumen Baru</h2>
+  <main class="container">
+    <!-- Kad Status / Hero -->
+    <section class="status-card">
+      <div class="skew-icon">
+        <svg viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </div>
+      <div>
+        <div class="status-label">STATUS SIMPANAN</div>
+        <h1 class="status-title">SELAMAT</h1>
+        <p class="status-desc">
+          Simpanan digital peribadi untuk PDF IC, surat beranak, lesen dan sijil. Semua fail disimpan terus di pelayar peranti ini.
+        </p>
+      </div>
+    </section>
+
+    <!-- Kad Berbingkai Ungu: Tambah Dokumen -->
+    <section class="highlight-card">
+      <div class="highlight-header">
+        <strong>+ Muat Naik Dokumen:</strong> pilih fail PDF atau gambar untuk disimpan.
+      </div>
       <form id="uploadForm">
-        <div class="form-grid">
-          <div>
-            <label for="docTitle">Nama Dokumen</label>
-            <input type="text" id="docTitle" placeholder="Contoh: Salinan IC Depan Belakang" required />
-          </div>
-          <div>
-            <label for="docCategory">Kategori</label>
-            <select id="docCategory">
-              <option value="Pengenalan Diri">Pengenalan Diri (IC / Pasport)</option>
-              <option value="Keluarga">Surat Beranak / Keluarga</option>
-              <option value="Pendidikan">Sijil / Transkrip</option>
-              <option value="Kenderaan">Lesen / Geran / Roadtax</option>
-              <option value="Lain-lain">Lain-lain</option>
-            </select>
-          </div>
-          <div>
-            <label for="docFile">Fail PDF atau Gambar</label>
-            <input type="file" id="docFile" accept=".pdf,image/*" required />
-          </div>
+        <div class="form-group">
+          <label for="docTitle">Nama Dokumen</label>
+          <input type="text" id="docTitle" placeholder="Contoh: Salinan IC Depan Belakang" required />
         </div>
-        <button type="submit" class="btn btn-primary">+ Simpan Dokumen</button>
-        <p class="note">Nota: Fail disimpan secara lokal di dalam pelayar (IndexedDB) peranti ini sahaja buat masa sekarang.</p>
+        <div class="form-group">
+          <label for="docCategory">Kategori</label>
+          <select id="docCategory">
+            <option value="Pengenalan Diri">Pengenalan Diri (IC / Pasport)</option>
+            <option value="Keluarga">Surat Beranak / Keluarga</option>
+            <option value="Pendidikan">Sijil / Transkrip</option>
+            <option value="Kenderaan">Lesen / Geran / Roadtax</option>
+            <option value="Lain-lain">Lain-lain</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="docFile">Fail PDF / Gambar</label>
+          <input type="file" id="docFile" accept=".pdf,image/*" required />
+        </div>
+        <div class="btn-row">
+          <button type="submit" class="btn-skew primary"><span>Simpan Dokumen</span></button>
+          <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
+        </div>
       </form>
     </section>
 
-    <!-- Senarai Dokumen -->
-    <section class="card">
-      <div class="toolbar">
-        <h2 style="margin-bottom:0;">Dokumen Tersimpan</h2>
-        <select id="filterCategory" style="width:auto; min-width:180px;">
-          <option value="Semua">Semua Kategori</option>
+    <!-- Kad Butiran / Senarai Dokumen -->
+    <section class="details-card">
+      <div class="details-header">
+        <h2 class="details-title">Butiran Dokumen</h2>
+        <select id="filterCategory" style="width:auto; padding:6px 10px; font-size:0.78rem;">
+          <option value="Semua">Semua</option>
           <option value="Pengenalan Diri">Pengenalan Diri</option>
           <option value="Keluarga">Keluarga</option>
           <option value="Pendidikan">Pendidikan</option>
@@ -269,16 +392,15 @@
           <option value="Lain-lain">Lain-lain</option>
         </select>
       </div>
-      <div id="docList" class="doc-list"></div>
+      <div id="docList"></div>
     </section>
-  </div>
+  </main>
 
   <script>
     const DB_NAME = 'AhmadIkrVaultDB';
     const STORE_NAME = 'documents';
     let db;
 
-    // Inisialisasi IndexedDB
     function initDB() {
       return new Promise((resolve, reject) => {
         const request = indexedDB.open(DB_NAME, 1);
@@ -306,8 +428,7 @@
       const listEl = document.getElementById('docList');
       const filter = document.getElementById('filterCategory').value;
       const tx = db.transaction(STORE_NAME, 'readonly');
-      const store = tx.objectStore(STORE_NAME);
-      const req = store.getAll();
+      const req = tx.objectStore(STORE_NAME).getAll();
 
       req.onsuccess = () => {
         const docs = req.result
@@ -315,28 +436,28 @@
           .sort((a, b) => b.createdAt - a.createdAt);
 
         if (docs.length === 0) {
-          listEl.innerHTML = '<div class="empty-state">Belum ada dokumen disimpan dalam kategori ini.</div>';
+          listEl.innerHTML = '<div class="empty-state">Belum ada dokumen disimpan.</div>';
           return;
         }
 
         listEl.innerHTML = '';
         docs.forEach(doc => {
-          const item = document.createElement('div');
-          item.className = 'doc-item';
+          const row = document.createElement('div');
+          row.className = 'details-row';
           const dateStr = new Date(doc.createdAt).toLocaleDateString('ms-MY');
 
-          item.innerHTML = `
+          row.innerHTML = `
             <div>
-              <div class="doc-title">${doc.title}</div>
+              <div class="doc-name">${doc.title}</div>
               <div class="doc-meta">${doc.category} • ${formatSize(doc.fileSize)} • ${dateStr}</div>
             </div>
-            <div class="doc-actions">
-              <button class="btn btn-secondary" onclick="viewDoc(${doc.id})">Buka</button>
-              <button class="btn btn-secondary" onclick="downloadDoc(${doc.id})">Muat Turun</button>
-              <button class="btn btn-danger" onclick="deleteDoc(${doc.id})">Padam</button>
+            <div class="mini-actions">
+              <button class="mini-btn" onclick="viewDoc(${doc.id})">Buka</button>
+              <button class="mini-btn" onclick="downloadDoc(${doc.id})">Simpan</button>
+              <button class="mini-btn danger" onclick="deleteDoc(${doc.id})">Padam</button>
             </div>
           `;
-          listEl.appendChild(item);
+          listEl.appendChild(row);
         });
       };
     }
@@ -345,15 +466,13 @@
       e.preventDefault();
       const title = document.getElementById('docTitle').value.trim();
       const category = document.getElementById('docCategory').value;
-      const fileInput = document.getElementById('docFile');
-      const file = fileInput.files[0];
+      const file = document.getElementById('docFile').files[0];
       if (!file) return;
 
       const reader = new FileReader();
       reader.onload = () => {
         const tx = db.transaction(STORE_NAME, 'readwrite');
-        const store = tx.objectStore(STORE_NAME);
-        store.add({
+        tx.objectStore(STORE_NAME).add({
           title,
           category,
           fileName: file.name,
@@ -406,9 +525,7 @@
     };
 
     document.getElementById('filterCategory').addEventListener('change', renderDocuments);
-
     initDB().then(renderDocuments);
   </script>
 </body>
 </html>
-
