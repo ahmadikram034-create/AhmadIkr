@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AhmadInfo</title>
 
-  <!-- Google Fonts: Chakra Petch (tajuk/butang sporty) & Inter (teks jelas) -->
+  <!-- Google Fonts: Chakra Petch & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -61,6 +61,7 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: #fff;
+      cursor: pointer;
     }
 
     .logo span {
@@ -171,7 +172,6 @@
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 10px;
       transform: skewX(-8deg);
       transition: all 0.15s ease;
     }
@@ -179,7 +179,6 @@
     .nav-item span {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
       transform: skewX(8deg);
     }
 
@@ -246,6 +245,7 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 0 20px var(--purple-glow);
+      flex-shrink: 0;
     }
 
     .skew-icon svg {
@@ -253,7 +253,7 @@
       width: 28px;
       height: 28px;
       stroke: #09090b;
-      stroke-width: 3;
+      stroke-width: 2.5;
       fill: none;
     }
 
@@ -269,12 +269,13 @@
 
     .status-title {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.9rem;
+      font-size: 1.75rem;
       font-weight: 700;
       font-style: italic;
-      line-height: 1.05;
+      line-height: 1.08;
       text-transform: uppercase;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
+      word-break: break-word;
     }
 
     .status-desc {
@@ -297,7 +298,7 @@
       align-items: center;
       gap: 8px;
       margin-bottom: 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: #e4e4e7;
     }
 
@@ -314,7 +315,7 @@
 
     label {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-bottom: 6px;
       text-transform: uppercase;
@@ -360,7 +361,7 @@
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       font-style: italic;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       transition: all 0.15s ease;
@@ -391,6 +392,56 @@
       background: var(--danger);
       color: #fff;
       box-shadow: 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    /* Kad Ahli Keluarga (Senarai Home) */
+    .family-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .family-card {
+      background: #121218;
+      border: 1px solid var(--border-dim);
+      border-left: 3px solid var(--purple);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .family-card:hover {
+      background: rgba(168, 85, 247, 0.1);
+      border-color: var(--purple);
+      transform: translateX(3px);
+    }
+
+    .family-nick {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-style: italic;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .family-role {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .family-arrow {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--purple-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     /* Kad Butiran */
@@ -444,6 +495,14 @@
       color: var(--muted);
     }
 
+    .info-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #fff;
+      text-align: right;
+      word-break: break-word;
+    }
+
     .mini-actions {
       display: flex;
       gap: 6px;
@@ -474,12 +533,34 @@
       color: var(--muted);
       font-size: 0.85rem;
     }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      border: 1px solid var(--border-dim);
+      color: var(--purple-bright);
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      align-self: flex-start;
+    }
+
+    .back-btn:hover {
+      border-color: var(--purple);
+      background: rgba(168, 85, 247, 0.1);
+    }
   </style>
 </head>
 <body>
   <!-- Bar Atas -->
   <header class="topbar">
-    <div class="logo">AHMAD<span>INFO</span></div>
+    <div class="logo" id="logoHome">AHMAD<span>INFO</span></div>
     <button class="menu-btn" id="openSidebar" aria-label="Buka menu">
       <span></span>
       <span></span>
@@ -506,66 +587,129 @@
   </aside>
 
   <main class="container">
-    <!-- TAB 1: HOME -->
+    <!-- TAB 1: HOME (Senarai Nama Keluarga) -->
     <div class="page-section active" id="page-home">
       <section class="status-card">
         <div class="skew-icon">
           <svg viewBox="0 0 24 24">
-            <polyline points="20 6 9 17 4 12"></polyline>
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
           </svg>
         </div>
         <div>
-          <div class="status-label">STATUS SIMPANAN</div>
-          <h1 class="status-title">SELAMAT</h1>
+          <div class="status-label">SENARAI KELUARGA</div>
+          <h1 class="status-title">AHLI KELUARGA</h1>
           <p class="status-desc">
-            Simpanan digital peribadi untuk PDF IC, surat beranak, lesen dan sijil. Semua fail disimpan terus di pelayar peranti ini.
+            Tekan mana-mana nama di bawah untuk lihat nama penuh, nombor IC, dan simpanan PDF dokumen mereka.
           </p>
         </div>
       </section>
 
+      <!-- Senarai Nama Keluarga -->
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Pilih Nama</h2>
+          <button class="mini-btn" id="toggleAddMemberBtn">+ Tambah Ahli</button>
+        </div>
+        <div id="familyList" class="family-grid"></div>
+      </section>
+
+      <!-- Borang Tambah Ahli Keluarga (Boleh buka/tutup) -->
+      <section class="highlight-card" id="addMemberCard" style="display:none;">
+        <div class="highlight-header">
+          <strong>+ Tambah Ahli Keluarga:</strong> masukkan maklumat asas.
+        </div>
+        <form id="addMemberForm">
+          <div class="form-group">
+            <label for="memberNick">Nama Panggilan (Paparan Home)</label>
+            <input type="text" id="memberNick" placeholder="Contoh: Ayah / Ibu / Ikram / Adik" required />
+          </div>
+          <div class="form-group">
+            <label for="memberFullName">Nama Penuh (Seperti IC)</label>
+            <input type="text" id="memberFullName" placeholder="Contoh: Ahmad Ikram bin Mohd Azahar" required />
+          </div>
+          <div class="form-group">
+            <label for="memberIC">No. Kad Pengenalan (IC)</label>
+            <input type="text" id="memberIC" placeholder="Contoh: 050101-03-1234" required />
+          </div>
+          <div class="form-group">
+            <label for="memberRelation">Hubungan / Peranan</label>
+            <input type="text" id="memberRelation" placeholder="Contoh: Diri Sendiri / Bapa / Ibu" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-skew primary"><span>Simpan Ahli</span></button>
+            <button type="button" class="btn-skew" id="cancelAddMemberBtn"><span>Batal</span></button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- PAPARAN PROFIL AHLI KELUARGA (Bila nama ditekan) -->
+    <div class="page-section" id="page-member">
+      <button class="back-btn" id="backToHomeBtn">&larr; Kembali ke Home</button>
+
+      <section class="status-card">
+        <div class="skew-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div style="flex:1;">
+          <div class="status-label" id="profileRelation">PROFIL KELUARGA</div>
+          <h1 class="status-title" id="profileNick">NAMA</h1>
+          <p class="status-desc" id="profileFullNameHeader">Nama Penuh</p>
+        </div>
+      </section>
+
+      <!-- Info Peribadi -->
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Info Peribadi</h2>
+          <button class="mini-btn danger" id="deleteMemberBtn">Padam Profil</button>
+        </div>
+        <div class="details-row">
+          <div class="doc-meta">Nama Penuh</div>
+          <div class="info-value" id="profileFullName">-</div>
+        </div>
+        <div class="details-row">
+          <div class="doc-meta">No. IC</div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <div class="info-value" id="profileIC">-</div>
+            <button class="mini-btn" id="copyICBtn">Salin</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Muat Naik PDF untuk Ahli Ini -->
       <section class="highlight-card">
         <div class="highlight-header">
-          <strong>+ Muat Naik Dokumen:</strong> pilih fail PDF atau gambar untuk disimpan.
+          <strong>+ Upload Dokumen:</strong> PDF IC, surat beranak &amp; lain-lain.
         </div>
-        <form id="uploadForm">
+        <form id="uploadDocForm">
           <div class="form-group">
             <label for="docTitle">Nama Dokumen</label>
-            <input type="text" id="docTitle" placeholder="Contoh: Salinan IC Depan Belakang" required />
+            <input type="text" id="docTitle" placeholder="Contoh: PDF IC / Surat Beranak" required />
           </div>
           <div class="form-group">
-            <label for="docCategory">Kategori</label>
-            <select id="docCategory">
-              <option value="Pengenalan Diri">Pengenalan Diri (IC / Pasport)</option>
-              <option value="Keluarga">Surat Beranak / Keluarga</option>
-              <option value="Pendidikan">Sijil / Transkrip</option>
-              <option value="Kenderaan">Lesen / Geran / Roadtax</option>
-              <option value="Lain-lain">Lain-lain</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="docFile">Fail PDF / Gambar</label>
+            <label for="docFile">Fail PDF atau Gambar</label>
             <input type="file" id="docFile" accept=".pdf,image/*" required />
           </div>
           <div class="btn-row">
-            <button type="submit" class="btn-skew primary"><span>Simpan Dokumen</span></button>
+            <button type="submit" class="btn-skew primary"><span>Simpan PDF</span></button>
             <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
           </div>
         </form>
       </section>
 
+      <!-- Senarai Dokumen Ahli Ini -->
       <section class="details-card">
         <div class="details-header">
-          <h2 class="details-title">Butiran Dokumen</h2>
-          <select id="filterCategory" style="width:auto; padding:6px 10px; font-size:0.78rem;">
-            <option value="Semua">Semua</option>
-            <option value="Pengenalan Diri">Pengenalan Diri</option>
-            <option value="Keluarga">Keluarga</option>
-            <option value="Pendidikan">Pendidikan</option>
-            <option value="Kenderaan">Kenderaan</option>
-            <option value="Lain-lain">Lain-lain</option>
-          </select>
+          <h2 class="details-title">Dokumen Tersimpan</h2>
         </div>
-        <div id="docList"></div>
+        <div id="memberDocList"></div>
       </section>
     </div>
 
@@ -583,7 +727,7 @@
           <div class="status-label">RUANG KENANGAN</div>
           <h1 class="status-title">MEMORIES</h1>
           <p class="status-desc">
-            Tempat khas untuk simpan gambar kenangan, nota penting, atau momen yang anda nak rujuk semula bila-bila masa.
+            Tempat khas untuk simpan gambar kenangan, nota penting, atau momen keluarga anda.
           </p>
         </div>
       </section>
@@ -593,7 +737,7 @@
           <h2 class="details-title">Senarai Kenangan</h2>
         </div>
         <div class="empty-state">
-          Belum ada kenangan ditambah. Anda boleh muat naik gambar atau tambah fungsi galeri di sini nanti.
+          Belum ada kenangan ditambah lagi.
         </div>
       </section>
     </div>
@@ -611,7 +755,7 @@
           <div class="status-label">TETAPAN APLIKASI</div>
           <h1 class="status-title">SETTING</h1>
           <p class="status-desc">
-            Urus storan lokal pelayar anda. Semua dokumen buat masa ini disimpan dalam IndexedDB peranti ini sahaja.
+            Semua profil keluarga dan PDF disimpan secara lokal di dalam pelayar (IndexedDB) peranti ini.
           </p>
         </div>
       </section>
@@ -619,20 +763,20 @@
       <section class="details-card">
         <div class="details-row">
           <div>
-            <div class="doc-name">Jenis Storan</div>
-            <div class="doc-meta">IndexedDB (Lokal Browser)</div>
+            <div class="doc-name">Ahli Keluarga</div>
+            <div class="doc-meta" id="memberCountText">0 profil</div>
           </div>
-          <div class="status-label" style="margin:0;">AKTIF</div>
+          <div class="status-label" style="margin:0;">LOKAL</div>
         </div>
         <div class="details-row">
           <div>
-            <div class="doc-name">Jumlah Dokumen</div>
+            <div class="doc-name">Jumlah Dokumen PDF/Gambar</div>
             <div class="doc-meta" id="docCountText">0 fail tersimpan</div>
           </div>
         </div>
         <div style="margin-top:16px;">
-          <button class="btn-skew danger" onclick="clearAllDocs()">
-            <span>Padam Semua Dokumen</span>
+          <button class="btn-skew danger" id="clearAllBtn">
+            <span>Padam Semua Data</span>
           </button>
         </div>
       </section>
@@ -640,11 +784,9 @@
   </main>
 
   <script>
-    // --- Kawalan Sidebar & Navigasi Tab ---
+    // --- Navigasi Sidebar ---
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
-    const openBtn = document.getElementById('openSidebar');
-    const closeBtn = document.getElementById('closeSidebar');
     const navItems = document.querySelectorAll('.nav-item');
     const pages = document.querySelectorAll('.page-section');
 
@@ -653,41 +795,51 @@
       overlay.classList.toggle('open', show);
     }
 
-    openBtn.addEventListener('click', () => toggleSidebar(true));
-    closeBtn.addEventListener('click', () => toggleSidebar(false));
+    function showPage(pageId) {
+      pages.forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${pageId}`).classList.add('active');
+      navItems.forEach(n => {
+        n.classList.toggle('active', n.dataset.target === (pageId === 'member' ? 'home' : pageId));
+      });
+    }
+
+    document.getElementById('openSidebar').addEventListener('click', () => toggleSidebar(true));
+    document.getElementById('closeSidebar').addEventListener('click', () => toggleSidebar(false));
     overlay.addEventListener('click', () => toggleSidebar(false));
+    document.getElementById('logoHome').addEventListener('click', () => showPage('home'));
+    document.getElementById('backToHomeBtn').addEventListener('click', () => showPage('home'));
 
     navItems.forEach(item => {
       item.addEventListener('click', () => {
-        const target = item.dataset.target;
-        navItems.forEach(n => n.classList.remove('active'));
-        item.classList.add('active');
-
-        pages.forEach(p => p.classList.remove('active'));
-        document.getElementById(`page-${target}`).classList.add('active');
+        showPage(item.dataset.target);
         toggleSidebar(false);
       });
     });
 
-    // --- IndexedDB Storan Lokal ---
-    const DB_NAME = 'AhmadInfoDB';
-    const STORE_NAME = 'documents';
+    // --- IndexedDB (2 Store: members & documents) ---
+    const DB_NAME = 'AhmadInfoFamilyDB';
+    const DB_VERSION = 1;
     let db;
+    let activeMemberId = null;
 
     function initDB() {
       return new Promise((resolve, reject) => {
-        const request = indexedDB.open(DB_NAME, 1);
-        request.onupgradeneeded = (e) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
           const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+          if (!database.objectStoreNames.contains('members')) {
+            database.createObjectStore('members', { keyPath: 'id', autoIncrement: true });
+          }
+          if (!database.objectStoreNames.contains('documents')) {
+            const docStore = database.createObjectStore('documents', { keyPath: 'id', autoIncrement: true });
+            docStore.createIndex('memberId', 'memberId', { unique: false });
           }
         };
-        request.onsuccess = (e) => {
+        req.onsuccess = (e) => {
           db = e.target.result;
           resolve(db);
         };
-        request.onerror = (e) => reject(e.target.error);
+        req.onerror = (e) => reject(e.target.error);
       });
     }
 
@@ -697,23 +849,122 @@
       return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
     }
 
-    function renderDocuments() {
-      const listEl = document.getElementById('docList');
-      const countEl = document.getElementById('docCountText');
-      const filter = document.getElementById('filterCategory').value;
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const req = tx.objectStore(STORE_NAME).getAll();
+    // Toggle borang tambah ahli
+    const addMemberCard = document.getElementById('addMemberCard');
+    document.getElementById('toggleAddMemberBtn').addEventListener('click', () => {
+      addMemberCard.style.display = addMemberCard.style.display === 'none' ? 'block' : 'none';
+    });
+    document.getElementById('cancelAddMemberBtn').addEventListener('click', () => {
+      addMemberCard.style.display = 'none';
+    });
+
+    function renderFamilyList() {
+      const listEl = document.getElementById('familyList');
+      const tx = db.transaction(['members', 'documents'], 'readonly');
+      const memberReq = tx.objectStore('members').getAll();
+      const docReq = tx.objectStore('documents').getAll();
+
+      tx.oncomplete = () => {
+        const members = memberReq.result;
+        const docs = docReq.result;
+
+        document.getElementById('memberCountText').textContent = `${members.length} profil`;
+        document.getElementById('docCountText').textContent = `${docs.length} fail tersimpan`;
+
+        if (members.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">Belum ada nama keluarga. Tekan <strong>+ Tambah Ahli</strong> untuk mula.</div>';
+          return;
+        }
+
+        listEl.innerHTML = '';
+        members.forEach(m => {
+          const docCount = docs.filter(d => d.memberId === m.id).length;
+          const card = document.createElement('div');
+          card.className = 'family-card';
+          card.innerHTML = `
+            <div>
+              <div class="family-nick">${m.nick}</div>
+              <div class="family-role">${m.relation || 'Ahli Keluarga'} • ${docCount} dokumen</div>
+            </div>
+            <div class="family-arrow">Buka &rsaquo;</div>
+          `;
+          card.addEventListener('click', () => openMemberProfile(m.id));
+          listEl.appendChild(card);
+        });
+      };
+    }
+
+    document.getElementById('addMemberForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nick = document.getElementById('memberNick').value.trim();
+      const fullName = document.getElementById('memberFullName').value.trim();
+      const ic = document.getElementById('memberIC').value.trim();
+      const relation = document.getElementById('memberRelation').value.trim();
+
+      const tx = db.transaction('members', 'readwrite');
+      tx.objectStore('members').add({ nick, fullName, ic, relation, createdAt: Date.now() });
+      tx.oncomplete = () => {
+        e.target.reset();
+        addMemberCard.style.display = 'none';
+        renderFamilyList();
+      };
+    });
+
+    function openMemberProfile(id) {
+      activeMemberId = id;
+      const tx = db.transaction('members', 'readonly');
+      const req = tx.objectStore('members').get(id);
+      req.onsuccess = () => {
+        const m = req.result;
+        if (!m) return;
+        document.getElementById('profileRelation').textContent = (m.relation || 'PROFIL KELUARGA').toUpperCase();
+        document.getElementById('profileNick').textContent = m.nick;
+        document.getElementById('profileFullNameHeader').textContent = m.fullName;
+        document.getElementById('profileFullName').textContent = m.fullName;
+        document.getElementById('profileIC').textContent = m.ic;
+        renderMemberDocs(id);
+        showPage('member');
+      };
+    }
+
+    document.getElementById('copyICBtn').addEventListener('click', () => {
+      const icText = document.getElementById('profileIC').textContent;
+      navigator.clipboard.writeText(icText).then(() => {
+        const btn = document.getElementById('copyICBtn');
+        btn.textContent = 'Disalin!';
+        setTimeout(() => btn.textContent = 'Salin', 1500);
+      });
+    });
+
+    document.getElementById('deleteMemberBtn').addEventListener('click', () => {
+      if (!activeMemberId) return;
+      if (!confirm('Padam profil ini bersama semua dokumen di dalamnya?')) return;
+
+      const tx = db.transaction(['members', 'documents'], 'readwrite');
+      tx.objectStore('members').delete(activeMemberId);
+      const docStore = tx.objectStore('documents');
+      const idx = docStore.index('memberId');
+      const req = idx.getAllKeys(activeMemberId);
+      req.onsuccess = () => {
+        req.result.forEach(k => docStore.delete(k));
+      };
+      tx.oncomplete = () => {
+        activeMemberId = null;
+        renderFamilyList();
+        showPage('home');
+      };
+    });
+
+    function renderMemberDocs(memberId) {
+      const listEl = document.getElementById('memberDocList');
+      const tx = db.transaction('documents', 'readonly');
+      const idx = tx.objectStore('documents').index('memberId');
+      const req = idx.getAll(memberId);
 
       req.onsuccess = () => {
-        const allDocs = req.result;
-        if (countEl) countEl.textContent = `${allDocs.length} fail tersimpan`;
-
-        const docs = allDocs
-          .filter(d => filter === 'Semua' || d.category === filter)
-          .sort((a, b) => b.createdAt - a.createdAt);
-
+        const docs = req.result.sort((a, b) => b.createdAt - a.createdAt);
         if (docs.length === 0) {
-          listEl.innerHTML = '<div class="empty-state">Belum ada dokumen disimpan.</div>';
+          listEl.innerHTML = '<div class="empty-state">Belum ada PDF atau gambar untuk ahli ini.</div>';
           return;
         }
 
@@ -722,11 +973,10 @@
           const row = document.createElement('div');
           row.className = 'details-row';
           const dateStr = new Date(doc.createdAt).toLocaleDateString('ms-MY');
-
           row.innerHTML = `
             <div>
               <div class="doc-name">${doc.title}</div>
-              <div class="doc-meta">${doc.category} • ${formatSize(doc.fileSize)} • ${dateStr}</div>
+              <div class="doc-meta">${formatSize(doc.fileSize)} • ${dateStr}</div>
             </div>
             <div class="mini-actions">
               <button class="mini-btn" onclick="viewDoc(${doc.id})">Buka</button>
@@ -739,19 +989,19 @@
       };
     }
 
-    document.getElementById('uploadForm').addEventListener('submit', (e) => {
+    document.getElementById('uploadDocForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!activeMemberId) return;
       const title = document.getElementById('docTitle').value.trim();
-      const category = document.getElementById('docCategory').value;
       const file = document.getElementById('docFile').files[0];
       if (!file) return;
 
       const reader = new FileReader();
       reader.onload = () => {
-        const tx = db.transaction(STORE_NAME, 'readwrite');
-        tx.objectStore(STORE_NAME).add({
+        const tx = db.transaction('documents', 'readwrite');
+        tx.objectStore('documents').add({
+          memberId: activeMemberId,
           title,
-          category,
           fileName: file.name,
           fileType: file.type,
           fileSize: file.size,
@@ -760,16 +1010,17 @@
         });
         tx.oncomplete = () => {
           e.target.reset();
-          renderDocuments();
+          renderMemberDocs(activeMemberId);
+          renderFamilyList();
         };
       };
       reader.readAsDataURL(file);
     });
 
-    function getDocById(id, callback) {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const req = tx.objectStore(STORE_NAME).get(id);
-      req.onsuccess = () => callback(req.result);
+    function getDocById(id, cb) {
+      const tx = db.transaction('documents', 'readonly');
+      const req = tx.objectStore('documents').get(id);
+      req.onsuccess = () => cb(req.result);
     }
 
     window.viewDoc = function(id) {
@@ -795,21 +1046,27 @@
     };
 
     window.deleteDoc = function(id) {
-      if (!confirm('Padam dokumen ini dari simpanan?')) return;
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).delete(id);
-      tx.oncomplete = renderDocuments;
+      if (!confirm('Padam dokumen ini?')) return;
+      const tx = db.transaction('documents', 'readwrite');
+      tx.objectStore('documents').delete(id);
+      tx.oncomplete = () => {
+        renderMemberDocs(activeMemberId);
+        renderFamilyList();
+      };
     };
 
-    window.clearAllDocs = function() {
-      if (!confirm('Pasti nak padam SEMUA dokumen dari simpanan lokal ini?')) return;
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).clear();
-      tx.oncomplete = renderDocuments;
-    };
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+      if (!confirm('Pasti nak padam SEMUA profil keluarga dan dokumen?')) return;
+      const tx = db.transaction(['members', 'documents'], 'readwrite');
+      tx.objectStore('members').clear();
+      tx.objectStore('documents').clear();
+      tx.oncomplete = () => {
+        renderFamilyList();
+        showPage('home');
+      };
+    });
 
-    document.getElementById('filterCategory').addEventListener('change', renderDocuments);
-    initDB().then(renderDocuments);
+    initDB().then(renderFamilyList);
   </script>
 </body>
 </html>
