@@ -267,7 +267,7 @@
       letter-spacing: 0.04em;
     }
 
-    input[type="text"], input[type="url"], input[type="number"], select, textarea {
+    input[type="text"], input[type="url"], input[type="number"], input[type="tel"], select, textarea {
       width: 100%;
       background: #0a0a0e;
       color: var(--text);
@@ -281,6 +281,14 @@
 
     textarea { min-height: 76px; resize: vertical; }
     input:focus, select:focus, textarea:focus { border-color: var(--purple); }
+
+    .phone-row-input {
+      display: grid;
+      grid-template-columns: 105px 1fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
 
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 
@@ -430,11 +438,7 @@
       fill: none;
     }
 
-    .cgpa-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .cgpa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     .cgpa-box {
       background: #121218;
@@ -463,12 +467,7 @@
       gap: 10px;
     }
 
-    .sem-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    .sem-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 
     .sem-gpa {
       font-family: 'Chakra Petch', sans-serif;
@@ -478,12 +477,7 @@
       color: var(--purple-bright);
     }
 
-    .sem-note {
-      font-size: 0.84rem;
-      color: #d4d4d8;
-      line-height: 1.45;
-      white-space: pre-line;
-    }
+    .sem-note { font-size: 0.84rem; color: #d4d4d8; line-height: 1.45; white-space: pre-line; }
 
     .sem-img {
       width: 100%;
@@ -560,7 +554,7 @@
           <div class="status-label">FAMILY DIRECTORY</div>
           <h1 class="status-title">AZAHAR'S FAMILY</h1>
           <p class="status-desc">
-            View-only. Tekan nama untuk semak nama penuh, no. IC, dan PDF dokumen.
+            View-only. Tekan nama untuk semak nama penuh, no. IC, no. telefon, dan PDF dokumen.
           </p>
         </div>
       </section>
@@ -573,7 +567,7 @@
       </section>
     </div>
 
-    <!-- RESULT (GPA 6 Semester Diploma - Boleh Diedit) -->
+    <!-- RESULT -->
     <div class="page-section" id="page-result">
       <section class="status-card">
         <div class="skew-icon">
@@ -648,6 +642,13 @@
 
       <section class="details-card">
         <div class="details-header">
+          <h2 class="details-title">No. Telefon</h2>
+        </div>
+        <div id="profilePhoneList"></div>
+      </section>
+
+      <section class="details-card">
+        <div class="details-header">
           <h2 class="details-title">Dokumen Tersimpan</h2>
         </div>
         <div id="memberDocList"></div>
@@ -687,7 +688,7 @@
         <div>
           <div class="status-label">PENGURUSAN DATA</div>
           <h1 class="status-title">SETTING</h1>
-          <p class="status-desc">Tambah ahli, simpan link Google Drive, dan padam rekod di sini sahaja.</p>
+          <p class="status-desc">Tambah ahli, urus nombor telefon, simpan link Google Drive, dan padam rekod.</p>
         </div>
       </section>
 
@@ -699,9 +700,10 @@
         <p class="doc-meta">Upload fail PDF/gambar ke folder Drive ini, kemudian salin link fail &amp; tampal di borang bawah.</p>
       </section>
 
+      <!-- 1. Tambah Ahli Keluarga -->
       <section class="highlight-card">
         <div class="highlight-header">
-          <strong>+ Tambah Ahli Keluarga:</strong> simpan profil baharu ke Firebase.
+          <strong>+ Tambah Ahli Keluarga:</strong> boleh tambah 1, 2 atau 3+ nombor telefon.
         </div>
         <form id="addMemberForm">
           <div class="form-group">
@@ -720,14 +722,42 @@
             <label for="memberRelation">Hubungan</label>
             <input type="text" id="memberRelation" placeholder="Contoh: The First Son / Bapa / Ibu" />
           </div>
+
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label style="margin:0;">No. Telefon</label>
+              <button type="button" class="mini-btn" id="addNewMemberPhoneBtn">+ Tambah No.</button>
+            </div>
+            <div id="newMemberPhonesContainer"></div>
+          </div>
+
           <div class="btn-row">
             <button type="submit" class="btn-skew primary"><span>Simpan Ahli</span></button>
-            <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
+            <button type="reset" class="btn-skew" id="resetMemberFormBtn"><span>Kosongkan</span></button>
           </div>
           <div class="toast" id="addMemberStatus"></div>
         </form>
       </section>
 
+      <!-- 1b. Urus No. Telefon Ahli Sedia Ada -->
+      <section class="highlight-card">
+        <div class="highlight-header">
+          <strong>Urus No. Telefon Ahli:</strong> tambah nombor baharu atau buang nombor lama.
+        </div>
+        <div class="form-group">
+          <label for="phoneMemberSelect">Pilih Ahli Keluarga</label>
+          <select id="phoneMemberSelect"></select>
+        </div>
+        <div id="existingPhonesList" style="margin-bottom:10px;"></div>
+        <form id="addPhoneToMemberForm" class="phone-row-input" style="grid-template-columns: 105px 1fr auto; margin-bottom:0;">
+          <input type="text" id="extraPhoneLabel" placeholder="Label (eSIM)" />
+          <input type="tel" id="extraPhoneNumber" placeholder="01X-XXXXXXX" required />
+          <button type="submit" class="mini-btn">+ Add</button>
+        </form>
+        <div class="toast" id="phoneManageStatus"></div>
+      </section>
+
+      <!-- 2. Tambah Link Dokumen -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>+ Tambah Dokumen:</strong> pilih ahli &amp; tampal link Google Drive.
@@ -753,6 +783,7 @@
         </form>
       </section>
 
+      <!-- 3. Padam Profil & Dokumen -->
       <section class="details-card">
         <div class="details-header">
           <h2 class="details-title">Padam Profil</h2>
@@ -789,7 +820,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, deleteDoc, query, where, orderBy
+      getFirestore, collection, addDoc, getDocs, doc, getDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -845,6 +876,45 @@
     const docsCol = () => collection(db, 'vaults', VAULT_ID, 'documents');
     const resultsCol = () => collection(db, 'vaults', VAULT_ID, 'results');
 
+    function addNewMemberPhoneRow(label = 'Utama', number = '') {
+      const container = document.getElementById('newMemberPhonesContainer');
+      const row = document.createElement('div');
+      row.className = 'phone-row-input';
+      row.innerHTML = `
+        <input type="text" class="new-phone-label" placeholder="Label" value="${label}" />
+        <input type="tel" class="new-phone-number" placeholder="01X-XXXXXXX" value="${number}" />
+        <button type="button" class="mini-btn danger remove-phone-row">&times;</button>
+      `;
+      row.querySelector('.remove-phone-row').addEventListener('click', () => {
+        if (container.children.length > 1) row.remove();
+      });
+      container.appendChild(row);
+    }
+
+    function resetNewMemberPhones() {
+      const container = document.getElementById('newMemberPhonesContainer');
+      container.innerHTML = '';
+      addNewMemberPhoneRow('Utama', '');
+    }
+
+    document.getElementById('addNewMemberPhoneBtn').addEventListener('click', () => {
+      const count = document.getElementById('newMemberPhonesContainer').children.length;
+      const defaultLabels = ['Utama', 'Kedua', 'Ketiga', 'eSIM'];
+      addNewMemberPhoneRow(defaultLabels[count] || `No. ${count + 1}`, '');
+    });
+
+    document.getElementById('resetMemberFormBtn').addEventListener('click', () => {
+      setTimeout(resetNewMemberPhones, 0);
+    });
+
+    resetNewMemberPhones();
+
+    function normalizePhones(member) {
+      if (Array.isArray(member.phones)) return member.phones.filter(p => p && p.number);
+      if (member.phone) return [{ label: 'Utama', number: member.phone }];
+      return [];
+    }
+
     function getDriveFileId(url) {
       const m = (url || '').match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || (url || '').match(/[?&]id=([a-zA-Z0-9_-]+)/);
       return m ? m[1] : null;
@@ -858,8 +928,7 @@
     function getDriveImageUrl(url) {
       if (!url) return '';
       const id = getDriveFileId(url);
-      if (id) return `https://lh3.googleusercontent.com/d/${id}`;
-      return url;
+      return id ? `https://lh3.googleusercontent.com/d/${id}` : url;
     }
 
     async function refreshResults() {
@@ -867,9 +936,7 @@
       try {
         const snap = await getDocs(resultsCol());
         cachedResults = {};
-        snap.docs.forEach(d => {
-          cachedResults[d.id] = d.data();
-        });
+        snap.docs.forEach(d => { cachedResults[d.id] = d.data(); });
       } catch (err) {
         listEl.innerHTML = `<div class="empty-state">Gagal memuatkan result: ${err.message}</div>`;
         return;
@@ -883,10 +950,8 @@
         }
       }
 
-      const cgpaEl = document.getElementById('cgpaValue');
-      const countEl = document.getElementById('semCountValue');
-      cgpaEl.textContent = gpas.length ? (gpas.reduce((a, b) => a + b, 0) / gpas.length).toFixed(2) : '-';
-      countEl.textContent = `${gpas.length} / 6`;
+      document.getElementById('cgpaValue').textContent = gpas.length ? (gpas.reduce((a, b) => a + b, 0) / gpas.length).toFixed(2) : '-';
+      document.getElementById('semCountValue').textContent = `${gpas.length} / 6`;
 
       listEl.innerHTML = '';
       for (let sem = 1; sem <= 6; sem++) {
@@ -980,11 +1045,77 @@
       }
     }
 
+    function renderExistingPhonesManager(memberId) {
+      const container = document.getElementById('existingPhonesList');
+      const member = cachedMembers.find(m => m.id === memberId);
+      if (!member) {
+        container.innerHTML = '<div class="empty-state">Tiada ahli dipilih.</div>';
+        return;
+      }
+
+      const phones = normalizePhones(member);
+      if (phones.length === 0) {
+        container.innerHTML = '<div class="doc-meta" style="margin-bottom:8px;">Belum ada nombor telefon.</div>';
+        return;
+      }
+
+      container.innerHTML = '';
+      phones.forEach((p, idx) => {
+        const row = document.createElement('div');
+        row.className = 'details-row';
+        row.innerHTML = `
+          <div>
+            <div class="doc-name">${p.number}</div>
+            <div class="doc-meta">${p.label || 'Telefon'}</div>
+          </div>
+          <button type="button" class="mini-btn danger">Buang</button>
+        `;
+        row.querySelector('button').addEventListener('click', async () => {
+          const updated = phones.filter((_, i) => i !== idx);
+          await updateDoc(doc(db, 'vaults', VAULT_ID, 'members', memberId), { phones: updated });
+          document.getElementById('phoneManageStatus').textContent = 'Nombor dibuang.';
+          setTimeout(() => (document.getElementById('phoneManageStatus').textContent = ''), 2000);
+          await refreshAllData();
+        });
+        container.appendChild(row);
+      });
+    }
+
+    document.getElementById('phoneMemberSelect').addEventListener('change', (e) => {
+      renderExistingPhonesManager(e.target.value);
+    });
+
+    document.getElementById('addPhoneToMemberForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const memberId = document.getElementById('phoneMemberSelect').value;
+      const label = document.getElementById('extraPhoneLabel').value.trim() || 'Tambahan';
+      const number = document.getElementById('extraPhoneNumber').value.trim();
+      if (!memberId || !number) return;
+
+      const member = cachedMembers.find(m => m.id === memberId);
+      const currentPhones = member ? normalizePhones(member) : [];
+      currentPhones.push({ label, number });
+
+      const statusEl = document.getElementById('phoneManageStatus');
+      statusEl.textContent = 'Menyimpan nombor...';
+      try {
+        await updateDoc(doc(db, 'vaults', VAULT_ID, 'members', memberId), { phones: currentPhones });
+        document.getElementById('extraPhoneLabel').value = '';
+        document.getElementById('extraPhoneNumber').value = '';
+        statusEl.textContent = 'Nombor ditambah!';
+        setTimeout(() => (statusEl.textContent = ''), 2000);
+        await refreshAllData();
+      } catch (err) {
+        statusEl.textContent = `Ralat: ${err.message}`;
+      }
+    });
+
     async function refreshAllData() {
       const listEl = document.getElementById('familyList');
       const manageMembersEl = document.getElementById('manageMembersList');
       const uploadSelect = document.getElementById('uploadMemberSelect');
       const manageDocsSelect = document.getElementById('manageDocsMemberSelect');
+      const phoneMemberSelect = document.getElementById('phoneMemberSelect');
 
       try {
         const snap = await getDocs(query(membersCol(), orderBy('createdAt', 'desc')));
@@ -995,18 +1126,22 @@
           manageMembersEl.innerHTML = '<div class="empty-state">Tiada profil untuk dipadam.</div>';
           uploadSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
           manageDocsSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
+          phoneMemberSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
+          document.getElementById('existingPhonesList').innerHTML = '';
           document.getElementById('manageDocsList').innerHTML = '<div class="empty-state">Tiada dokumen.</div>';
           return;
         }
 
         listEl.innerHTML = '';
         cachedMembers.forEach(m => {
+          const phones = normalizePhones(m);
+          const phoneHint = phones.length ? ` • ${phones.length} no.` : '';
           const card = document.createElement('div');
           card.className = 'family-card';
           card.innerHTML = `
             <div>
               <div class="family-nick">${m.nick}</div>
-              <div class="family-role">${m.ic || '-'}</div>
+              <div class="family-role">${m.ic || '-'}${phoneHint}</div>
             </div>
             <div class="family-arrow">Buka &rsaquo;</div>
           `;
@@ -1016,18 +1151,20 @@
 
         const prevUploadVal = uploadSelect.value;
         const prevManageVal = manageDocsSelect.value;
+        const prevPhoneVal = phoneMemberSelect.value;
         const optionsHtml = cachedMembers
           .map(m => `<option value="${m.id}">${m.nick} (${m.ic || '-'})</option>`)
           .join('');
+
         uploadSelect.innerHTML = optionsHtml;
         manageDocsSelect.innerHTML = optionsHtml;
+        phoneMemberSelect.innerHTML = optionsHtml;
 
-        if (prevUploadVal && cachedMembers.some(m => m.id === prevUploadVal)) {
-          uploadSelect.value = prevUploadVal;
-        }
-        if (prevManageVal && cachedMembers.some(m => m.id === prevManageVal)) {
-          manageDocsSelect.value = prevManageVal;
-        }
+        if (prevUploadVal && cachedMembers.some(m => m.id === prevUploadVal)) uploadSelect.value = prevUploadVal;
+        if (prevManageVal && cachedMembers.some(m => m.id === prevManageVal)) manageDocsSelect.value = prevManageVal;
+        if (prevPhoneVal && cachedMembers.some(m => m.id === prevPhoneVal)) phoneMemberSelect.value = prevPhoneVal;
+
+        renderExistingPhonesManager(phoneMemberSelect.value);
 
         manageMembersEl.innerHTML = '';
         cachedMembers.forEach(m => {
@@ -1060,6 +1197,36 @@
       document.getElementById('profileFullNameHeader').textContent = m.fullName;
       document.getElementById('profileFullName').textContent = m.fullName;
       document.getElementById('profileIC').textContent = m.ic;
+
+      const phonesEl = document.getElementById('profilePhoneList');
+      const phones = normalizePhones(m);
+      if (phones.length === 0) {
+        phonesEl.innerHTML = '<div class="empty-state">Tiada nombor telefon direkod.</div>';
+      } else {
+        phonesEl.innerHTML = '';
+        phones.forEach(p => {
+          const row = document.createElement('div');
+          row.className = 'details-row';
+          row.innerHTML = `
+            <div>
+              <div class="doc-name">${p.number}</div>
+              <div class="doc-meta">${p.label || 'Telefon'}</div>
+            </div>
+            <div class="mini-actions">
+              <button type="button" class="mini-btn copy-phone-btn">Salin</button>
+              <a class="mini-btn" href="tel:${p.number.replace(/[^+\d]/g, '')}">Call</a>
+            </div>
+          `;
+          row.querySelector('.copy-phone-btn').addEventListener('click', (ev) => {
+            navigator.clipboard.writeText(p.number).then(() => {
+              const btn = ev.currentTarget;
+              btn.textContent = 'Disalin!';
+              setTimeout(() => (btn.textContent = 'Salin'), 1400);
+            });
+          });
+          phonesEl.appendChild(row);
+        });
+      }
 
       await renderMemberDocs(memberId);
       showPage('member');
@@ -1169,7 +1336,7 @@
       navigator.clipboard.writeText(icText).then(() => {
         const btn = document.getElementById('copyICBtn');
         btn.textContent = 'Disalin!';
-        setTimeout(() => btn.textContent = 'Salin', 1500);
+        setTimeout(() => (btn.textContent = 'Salin'), 1500);
       });
     });
 
@@ -1180,17 +1347,27 @@
       btn.disabled = true;
       statusEl.textContent = 'Menyimpan ke Firestore...';
 
+      const phoneRows = [...document.querySelectorAll('#newMemberPhonesContainer .phone-row-input')];
+      const phones = phoneRows
+        .map(row => ({
+          label: row.querySelector('.new-phone-label').value.trim() || 'Utama',
+          number: row.querySelector('.new-phone-number').value.trim()
+        }))
+        .filter(p => p.number);
+
       try {
         await addDoc(membersCol(), {
           nick: document.getElementById('memberNick').value.trim(),
           fullName: document.getElementById('memberFullName').value.trim(),
           ic: document.getElementById('memberIC').value.trim(),
           relation: document.getElementById('memberRelation').value.trim(),
+          phones,
           createdAt: Date.now()
         });
         e.target.reset();
+        resetNewMemberPhones();
         statusEl.textContent = 'Berjaya disimpan!';
-        setTimeout(() => statusEl.textContent = '', 2500);
+        setTimeout(() => (statusEl.textContent = ''), 2500);
         await refreshAllData();
       } catch (err) {
         statusEl.textContent = `Ralat: ${err.message}`;
@@ -1222,7 +1399,7 @@
 
         e.target.reset();
         statusEl.textContent = 'Berjaya disimpan!';
-        setTimeout(() => statusEl.textContent = '', 2500);
+        setTimeout(() => (statusEl.textContent = ''), 2500);
         document.getElementById('manageDocsMemberSelect').value = memberId;
         await renderManageDocs(memberId);
       } catch (err) {
