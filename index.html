@@ -257,7 +257,7 @@
       letter-spacing: 0.04em;
     }
 
-    input[type="text"], input[type="file"], select {
+    input[type="text"], input[type="url"], select {
       width: 100%;
       background: #0a0a0e;
       color: var(--text);
@@ -286,6 +286,9 @@
       font-style: italic;
       font-size: 0.86rem;
       text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
     }
 
     .btn-skew:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -441,7 +444,7 @@
           <div class="status-label">FAMILY DIRECTORY</div>
           <h1 class="status-title">AZAHAR'S FAMILY</h1>
           <p class="status-desc">
-            View-only,Tap a name to check full name, IC number, and PDF file
+            View-only. Tekan nama untuk semak nama penuh, no. IC, dan PDF dokumen.
           </p>
         </div>
       </section>
@@ -518,7 +521,7 @@
       </section>
     </div>
 
-    <!-- SETTING (Tambah Ahli, Upload Dokumen & Padam) -->
+    <!-- SETTING (Tambah Ahli, Link Google Drive & Padam) -->
     <div class="page-section" id="page-setting">
       <section class="status-card">
         <div class="skew-icon">
@@ -530,8 +533,17 @@
         <div>
           <div class="status-label">PENGURUSAN DATA</div>
           <h1 class="status-title">SETTING</h1>
-          <p class="status-desc">Tambah ahli, upload PDF ke Cloud, dan padam rekod di sini sahaja.</p>
+          <p class="status-desc">Tambah ahli, simpan link Google Drive, dan padam rekod di sini sahaja.</p>
         </div>
+      </section>
+
+      <!-- Pintasan Folder Google Drive -->
+      <section class="details-card">
+        <div class="details-header" style="margin-bottom:8px;">
+          <h2 class="details-title">Folder Google Drive</h2>
+          <a class="mini-btn" href="https://drive.google.com/drive/folders/1PmKQ__Tg_mRtLHvt_1UM9BPK0A_qHqeU?usp=sharing" target="_blank" rel="noopener">Buka Drive &rsaquo;</a>
+        </div>
+        <p class="doc-meta">Upload fail PDF/gambar ke folder Drive ini, kemudian salin link fail &amp; tampal di borang bawah.</p>
       </section>
 
       <!-- 1. Tambah Ahli Keluarga -->
@@ -564,10 +576,10 @@
         </form>
       </section>
 
-      <!-- 2. Upload Dokumen ke Cloud -->
+      <!-- 2. Tambah Link Dokumen (Google Drive) -->
       <section class="highlight-card">
         <div class="highlight-header">
-          <strong>+ Upload Dokumen:</strong> pilih ahli &amp; muat naik PDF/gambar.
+          <strong>+ Tambah Dokumen:</strong> pilih ahli &amp; tampal link Google Drive.
         </div>
         <form id="uploadDocForm">
           <div class="form-group">
@@ -576,14 +588,14 @@
           </div>
           <div class="form-group">
             <label for="docTitle">Nama Dokumen</label>
-            <input type="text" id="docTitle" placeholder="Contoh: PDF IC / Surat Beranak" required />
+            <input type="text" id="docTitle" placeholder="Contoh: PDF IC / Lesen / Surat Beranak" required />
           </div>
           <div class="form-group">
-            <label for="docFile">Fail PDF atau Gambar</label>
-            <input type="file" id="docFile" accept=".pdf,image/*" required />
+            <label for="docUrl">Link Google Drive (PDF / Gambar / Folder)</label>
+            <input type="url" id="docUrl" placeholder="https://drive.google.com/..." required />
           </div>
           <div class="btn-row">
-            <button type="submit" class="btn-skew primary"><span>Upload Cloud</span></button>
+            <button type="submit" class="btn-skew primary"><span>Simpan Link</span></button>
             <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
           </div>
           <div class="toast" id="uploadStatus"></div>
@@ -610,7 +622,7 @@
         <div class="details-row">
           <div>
             <div class="doc-name">Projek Firebase</div>
-            <div class="doc-meta">ahmadinfo-baf9f</div>
+            <div class="doc-meta">ahmadinfo-baf9f (Spark Free)</div>
           </div>
           <div class="status-label" style="margin:0;">AKTIF</div>
         </div>
@@ -629,9 +641,6 @@
     import {
       getFirestore, collection, addDoc, getDocs, doc, getDoc, deleteDoc, query, where, orderBy
     } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-    import {
-      getStorage, ref, uploadBytes, getDownloadURL, deleteObject
-    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCWFhg_JT9ZhyYni_4UxcMeUOqVnwL8Ik",
@@ -646,7 +655,6 @@
     const VAULT_ID = "ahmadinfo-shared-vault";
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
-    const storage = getStorage(app);
 
     let cachedMembers = [];
 
@@ -780,7 +788,7 @@
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
       if (docs.length === 0) {
-        listEl.innerHTML = '<div class="empty-state">Belum ada PDF atau gambar untuk ahli ini.</div>';
+        listEl.innerHTML = '<div class="empty-state">Belum ada dokumen untuk ahli ini.</div>';
         return;
       }
 
@@ -792,7 +800,7 @@
         row.innerHTML = `
           <div>
             <div class="doc-name">${d.title}</div>
-            <div class="doc-meta">${d.fileName || 'fail'} • ${dateStr}</div>
+            <div class="doc-meta">${d.fileName || 'Google Drive'} • ${dateStr}</div>
           </div>
           <div class="mini-actions">
             <a class="mini-btn" href="${d.url}" target="_blank" rel="noopener">Buka</a>
@@ -826,15 +834,12 @@
         row.innerHTML = `
           <div>
             <div class="doc-name">${d.title}</div>
-            <div class="doc-meta">${d.fileName || 'fail'}</div>
+            <div class="doc-meta">${d.fileName || 'Google Drive'}</div>
           </div>
           <button class="mini-btn danger">Padam</button>
         `;
         row.querySelector('button').addEventListener('click', async () => {
-          if (!confirm(`Padam dokumen "${d.title}"?`)) return;
-          if (d.storagePath) {
-            try { await deleteObject(ref(storage, d.storagePath)); } catch (_) {}
-          }
+          if (!confirm(`Padam pautan dokumen "${d.title}"?`)) return;
           await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', d.id));
           await renderManageDocs(memberId);
         });
@@ -847,13 +852,9 @@
     });
 
     async function deleteMember(memberId, nick) {
-      if (!confirm(`Padam profil "${nick}" bersama semua dokumen di cloud?`)) return;
+      if (!confirm(`Padam profil "${nick}" bersama semua pautan dokumen?`)) return;
       const qDocs = await getDocs(query(docsCol(), where('memberId', '==', memberId)));
       for (const d of qDocs.docs) {
-        const data = d.data();
-        if (data.storagePath) {
-          try { await deleteObject(ref(storage, data.storagePath)); } catch (_) {}
-        }
         await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', d.id));
       }
       await deleteDoc(doc(db, 'vaults', VAULT_ID, 'members', memberId));
@@ -899,32 +900,25 @@
       e.preventDefault();
       const memberId = document.getElementById('uploadMemberSelect').value;
       const title = document.getElementById('docTitle').value.trim();
-      const file = document.getElementById('docFile').files[0];
-      if (!memberId || !file) return;
+      const url = document.getElementById('docUrl').value.trim();
+      if (!memberId || !title || !url) return;
 
       const btn = e.target.querySelector('button[type="submit"]');
       const statusEl = document.getElementById('uploadStatus');
       btn.disabled = true;
-      statusEl.textContent = 'Sedang muat naik...';
+      statusEl.textContent = 'Menyimpan pautan...';
 
       try {
-        const storagePath = `vaults/${VAULT_ID}/${memberId}/${Date.now()}_${file.name}`;
-        const storageRef = ref(storage, storagePath);
-        await uploadBytes(storageRef, file);
-        const url = await getDownloadURL(storageRef);
-
         await addDoc(docsCol(), {
           memberId,
           title,
-          fileName: file.name,
-          fileType: file.type,
-          storagePath,
+          fileName: 'Google Drive',
           url,
           createdAt: Date.now()
         });
 
         e.target.reset();
-        statusEl.textContent = 'Berjaya diupload ke Cloud!';
+        statusEl.textContent = 'Berjaya disimpan!';
         setTimeout(() => statusEl.textContent = '', 2500);
         document.getElementById('manageDocsMemberSelect').value = memberId;
         await renderManageDocs(memberId);
