@@ -257,7 +257,7 @@
       letter-spacing: 0.04em;
     }
 
-    input[type="text"], input[type="file"] {
+    input[type="text"], input[type="file"], select {
       width: 100%;
       background: #0a0a0e;
       color: var(--text);
@@ -268,7 +268,7 @@
       outline: none;
     }
 
-    input:focus { border-color: var(--purple); }
+    input:focus, select:focus { border-color: var(--purple); }
 
     .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 
@@ -304,6 +304,12 @@
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .family-card:hover {
+      background: rgba(168, 85, 247, 0.08);
+      border-color: rgba(168, 85, 247, 0.45);
     }
 
     .family-nick {
@@ -370,7 +376,7 @@
       color: var(--purple-bright);
       border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 6px;
-      padding: 6px 9px;
+      padding: 6px 10px;
       font-size: 0.72rem;
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
@@ -420,7 +426,7 @@
   </aside>
 
   <main class="container">
-    <!-- HOME -->
+    <!-- HOME (Paparan Sahaja) -->
     <div class="page-section active" id="page-home">
       <section class="status-card">
         <div class="skew-icon">
@@ -435,7 +441,7 @@
           <div class="status-label">SENARAI KELUARGA</div>
           <h1 class="status-title">AHLI KELUARGA</h1>
           <p class="status-desc">
-            Tekan nama keluarga untuk lihat nama penuh, no. IC, dan PDF dokumen mereka di mana-mana peranti.
+            Mod paparan sahaja. Tekan nama keluarga untuk lihat nama penuh, no. IC, dan PDF dokumen.
           </p>
         </div>
       </section>
@@ -443,42 +449,12 @@
       <section class="details-card">
         <div class="details-header">
           <h2 class="details-title">Pilih Nama</h2>
-          <button class="mini-btn" id="toggleAddMemberBtn">+ Tambah Ahli</button>
         </div>
         <div id="familyList" class="family-grid"></div>
       </section>
-
-      <section class="highlight-card" id="addMemberCard" style="display:none;">
-        <div class="highlight-header">
-          <strong>+ Tambah Ahli Keluarga:</strong> simpan terus ke Firebase.
-        </div>
-        <form id="addMemberForm">
-          <div class="form-group">
-            <label for="memberNick">Nama Panggilan</label>
-            <input type="text" id="memberNick" placeholder="Contoh: Abelong / Ibu / Ikram" required />
-          </div>
-          <div class="form-group">
-            <label for="memberFullName">Nama Penuh</label>
-            <input type="text" id="memberFullName" placeholder="Nama seperti dalam IC" required />
-          </div>
-          <div class="form-group">
-            <label for="memberIC">No. IC</label>
-            <input type="text" id="memberIC" placeholder="Contoh: 050101-03-1234" required />
-          </div>
-          <div class="form-group">
-            <label for="memberRelation">Hubungan</label>
-            <input type="text" id="memberRelation" placeholder="Contoh: The First Son / Bapa / Ibu" />
-          </div>
-          <div class="btn-row">
-            <button type="submit" class="btn-skew primary"><span>Simpan Ahli</span></button>
-            <button type="button" class="btn-skew" id="cancelAddMemberBtn"><span>Batal</span></button>
-          </div>
-          <div class="toast" id="addMemberStatus"></div>
-        </form>
-      </section>
     </div>
 
-    <!-- PROFIL AHLI -->
+    <!-- PROFIL AHLI (Paparan Sahaja) -->
     <div class="page-section" id="page-member">
       <button class="back-btn" id="backToHomeBtn">&larr; Kembali ke Home</button>
 
@@ -499,7 +475,6 @@
       <section class="details-card">
         <div class="details-header">
           <h2 class="details-title">Info Peribadi</h2>
-          <button class="mini-btn danger" id="deleteMemberBtn">Padam Profil</button>
         </div>
         <div class="details-row">
           <div class="doc-meta">Nama Penuh</div>
@@ -512,27 +487,6 @@
             <button class="mini-btn" id="copyICBtn">Salin</button>
           </div>
         </div>
-      </section>
-
-      <section class="highlight-card">
-        <div class="highlight-header">
-          <strong>+ Upload Dokumen:</strong> PDF IC, surat beranak &amp; lain-lain.
-        </div>
-        <form id="uploadDocForm">
-          <div class="form-group">
-            <label for="docTitle">Nama Dokumen</label>
-            <input type="text" id="docTitle" placeholder="Contoh: PDF IC / Surat Beranak" required />
-          </div>
-          <div class="form-group">
-            <label for="docFile">Fail PDF atau Gambar</label>
-            <input type="file" id="docFile" accept=".pdf,image/*" required />
-          </div>
-          <div class="btn-row">
-            <button type="submit" class="btn-skew primary"><span>Upload Cloud</span></button>
-            <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
-          </div>
-          <div class="toast" id="uploadStatus"></div>
-        </form>
       </section>
 
       <section class="details-card">
@@ -564,7 +518,7 @@
       </section>
     </div>
 
-    <!-- SETTING -->
+    <!-- SETTING (Tambah Ahli, Upload Dokumen & Padam) -->
     <div class="page-section" id="page-setting">
       <section class="status-card">
         <div class="skew-icon">
@@ -574,10 +528,82 @@
           </svg>
         </div>
         <div>
-          <div class="status-label">TETAPAN VAULT</div>
+          <div class="status-label">PENGURUSAN DATA</div>
           <h1 class="status-title">SETTING</h1>
-          <p class="status-desc">Mod tanpa login • Sync ikut Vault ID di Firebase.</p>
+          <p class="status-desc">Tambah ahli, upload PDF ke Cloud, dan padam rekod di sini sahaja.</p>
         </div>
+      </section>
+
+      <!-- 1. Tambah Ahli Keluarga -->
+      <section class="highlight-card">
+        <div class="highlight-header">
+          <strong>+ Tambah Ahli Keluarga:</strong> simpan profil baharu ke Firebase.
+        </div>
+        <form id="addMemberForm">
+          <div class="form-group">
+            <label for="memberNick">Nama Panggilan</label>
+            <input type="text" id="memberNick" placeholder="Contoh: Abelong / Ibu / Ikram" required />
+          </div>
+          <div class="form-group">
+            <label for="memberFullName">Nama Penuh</label>
+            <input type="text" id="memberFullName" placeholder="Nama seperti dalam IC" required />
+          </div>
+          <div class="form-group">
+            <label for="memberIC">No. IC</label>
+            <input type="text" id="memberIC" placeholder="Contoh: 050101-03-1234" required />
+          </div>
+          <div class="form-group">
+            <label for="memberRelation">Hubungan</label>
+            <input type="text" id="memberRelation" placeholder="Contoh: The First Son / Bapa / Ibu" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-skew primary"><span>Simpan Ahli</span></button>
+            <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
+          </div>
+          <div class="toast" id="addMemberStatus"></div>
+        </form>
+      </section>
+
+      <!-- 2. Upload Dokumen ke Cloud -->
+      <section class="highlight-card">
+        <div class="highlight-header">
+          <strong>+ Upload Dokumen:</strong> pilih ahli &amp; muat naik PDF/gambar.
+        </div>
+        <form id="uploadDocForm">
+          <div class="form-group">
+            <label for="uploadMemberSelect">Pilih Ahli Keluarga</label>
+            <select id="uploadMemberSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label for="docTitle">Nama Dokumen</label>
+            <input type="text" id="docTitle" placeholder="Contoh: PDF IC / Surat Beranak" required />
+          </div>
+          <div class="form-group">
+            <label for="docFile">Fail PDF atau Gambar</label>
+            <input type="file" id="docFile" accept=".pdf,image/*" required />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-skew primary"><span>Upload Cloud</span></button>
+            <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
+          </div>
+          <div class="toast" id="uploadStatus"></div>
+        </form>
+      </section>
+
+      <!-- 3. Urus & Padam Profil + Dokumen -->
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Padam Profil</h2>
+        </div>
+        <div id="manageMembersList" class="family-grid"></div>
+      </section>
+
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Padam Dokumen</h2>
+          <select id="manageDocsMemberSelect" style="max-width:180px;"></select>
+        </div>
+        <div id="manageDocsList"></div>
       </section>
 
       <section class="details-card">
@@ -622,7 +648,7 @@
     const db = getFirestore(app);
     const storage = getStorage(app);
 
-    let activeMemberId = null;
+    let cachedMembers = [];
 
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebarOverlay');
@@ -655,32 +681,31 @@
       });
     });
 
-    const addMemberCard = document.getElementById('addMemberCard');
-    const addMemberStatus = document.getElementById('addMemberStatus');
-    document.getElementById('toggleAddMemberBtn').addEventListener('click', () => {
-      addMemberStatus.textContent = '';
-      addMemberCard.style.display = addMemberCard.style.display === 'none' ? 'block' : 'none';
-    });
-    document.getElementById('cancelAddMemberBtn').addEventListener('click', () => {
-      addMemberStatus.textContent = '';
-      addMemberCard.style.display = 'none';
-    });
-
     const membersCol = () => collection(db, 'vaults', VAULT_ID, 'members');
     const docsCol = () => collection(db, 'vaults', VAULT_ID, 'documents');
 
-    async function renderFamilyList() {
+    async function refreshAllData() {
       const listEl = document.getElementById('familyList');
+      const manageMembersEl = document.getElementById('manageMembersList');
+      const uploadSelect = document.getElementById('uploadMemberSelect');
+      const manageDocsSelect = document.getElementById('manageDocsMemberSelect');
+
       try {
-        const mSnap = await getDocs(query(membersCol(), orderBy('createdAt', 'desc')));
-        if (mSnap.empty) {
-          listEl.innerHTML = '<div class="empty-state">Belum ada nama keluarga. Tekan <strong>+ Tambah Ahli</strong>.</div>';
+        const snap = await getDocs(query(membersCol(), orderBy('createdAt', 'desc')));
+        cachedMembers = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+        if (cachedMembers.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">Belum ada ahli keluarga. Tambah di bahagian <strong>Setting</strong>.</div>';
+          manageMembersEl.innerHTML = '<div class="empty-state">Tiada profil untuk dipadam.</div>';
+          uploadSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
+          manageDocsSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
+          document.getElementById('manageDocsList').innerHTML = '<div class="empty-state">Tiada dokumen.</div>';
           return;
         }
 
+        // Senarai Home (paparan sahaja)
         listEl.innerHTML = '';
-        mSnap.forEach(docSnap => {
-          const m = docSnap.data();
+        cachedMembers.forEach(m => {
           const card = document.createElement('div');
           card.className = 'family-card';
           card.innerHTML = `
@@ -690,41 +715,49 @@
             </div>
             <div class="family-arrow">Buka &rsaquo;</div>
           `;
-          card.addEventListener('click', () => openMemberProfile(docSnap.id));
+          card.addEventListener('click', () => openMemberProfile(m.id));
           listEl.appendChild(card);
         });
+
+        // Dropdown Setting
+        const prevUploadVal = uploadSelect.value;
+        const prevManageVal = manageDocsSelect.value;
+        const optionsHtml = cachedMembers
+          .map(m => `<option value="${m.id}">${m.nick} (${m.ic || '-'})</option>`)
+          .join('');
+        uploadSelect.innerHTML = optionsHtml;
+        manageDocsSelect.innerHTML = optionsHtml;
+
+        if (prevUploadVal && cachedMembers.some(m => m.id === prevUploadVal)) {
+          uploadSelect.value = prevUploadVal;
+        }
+        if (prevManageVal && cachedMembers.some(m => m.id === prevManageVal)) {
+          manageDocsSelect.value = prevManageVal;
+        }
+
+        // Senarai Padam Profil di Setting
+        manageMembersEl.innerHTML = '';
+        cachedMembers.forEach(m => {
+          const row = document.createElement('div');
+          row.className = 'details-row';
+          row.innerHTML = `
+            <div>
+              <div class="doc-name">${m.nick}</div>
+              <div class="doc-meta">${m.fullName || '-'} • ${m.ic || '-'}</div>
+            </div>
+            <button class="mini-btn danger">Padam</button>
+          `;
+          row.querySelector('button').addEventListener('click', () => deleteMember(m.id, m.nick));
+          manageMembersEl.appendChild(row);
+        });
+
+        await renderManageDocs(manageDocsSelect.value);
       } catch (err) {
         listEl.innerHTML = `<div class="empty-state">Gagal memuatkan data Firestore: ${err.message}</div>`;
       }
     }
 
-    document.getElementById('addMemberForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = e.target.querySelector('button[type="submit"]');
-      btn.disabled = true;
-      addMemberStatus.textContent = 'Menyimpan ke Firestore...';
-
-      try {
-        await addDoc(membersCol(), {
-          nick: document.getElementById('memberNick').value.trim(),
-          fullName: document.getElementById('memberFullName').value.trim(),
-          ic: document.getElementById('memberIC').value.trim(),
-          relation: document.getElementById('memberRelation').value.trim(),
-          createdAt: Date.now()
-        });
-        e.target.reset();
-        addMemberStatus.textContent = '';
-        addMemberCard.style.display = 'none';
-        await renderFamilyList();
-      } catch (err) {
-        addMemberStatus.textContent = `Ralat: ${err.message}`;
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
     async function openMemberProfile(memberId) {
-      activeMemberId = memberId;
       const snap = await getDoc(doc(db, 'vaults', VAULT_ID, 'members', memberId));
       if (!snap.exists()) return;
       const m = snap.data();
@@ -734,36 +767,10 @@
       document.getElementById('profileFullNameHeader').textContent = m.fullName;
       document.getElementById('profileFullName').textContent = m.fullName;
       document.getElementById('profileIC').textContent = m.ic;
+
       await renderMemberDocs(memberId);
       showPage('member');
     }
-
-    document.getElementById('copyICBtn').addEventListener('click', () => {
-      const icText = document.getElementById('profileIC').textContent;
-      navigator.clipboard.writeText(icText).then(() => {
-        const btn = document.getElementById('copyICBtn');
-        btn.textContent = 'Disalin!';
-        setTimeout(() => btn.textContent = 'Salin', 1500);
-      });
-    });
-
-    document.getElementById('deleteMemberBtn').addEventListener('click', async () => {
-      if (!activeMemberId) return;
-      if (!confirm('Padam profil ini bersama semua dokumen di cloud?')) return;
-
-      const qDocs = await getDocs(query(docsCol(), where('memberId', '==', activeMemberId)));
-      for (const d of qDocs.docs) {
-        const data = d.data();
-        if (data.storagePath) {
-          try { await deleteObject(ref(storage, data.storagePath)); } catch (_) {}
-        }
-        await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', d.id));
-      }
-      await deleteDoc(doc(db, 'vaults', VAULT_ID, 'members', activeMemberId));
-      activeMemberId = null;
-      await renderFamilyList();
-      showPage('home');
-    });
 
     async function renderMemberDocs(memberId) {
       const listEl = document.getElementById('memberDocList');
@@ -789,30 +796,111 @@
           </div>
           <div class="mini-actions">
             <a class="mini-btn" href="${d.url}" target="_blank" rel="noopener">Buka</a>
-            <button class="mini-btn danger" data-del-doc="${d.id}" data-path="${d.storagePath || ''}">Padam</button>
           </div>
         `;
-        row.querySelector('[data-del-doc]').addEventListener('click', async (ev) => {
-          if (!confirm('Padam dokumen ini?')) return;
-          const docId = ev.currentTarget.dataset.delDoc;
-          const path = ev.currentTarget.dataset.path;
-          if (path) {
-            try { await deleteObject(ref(storage, path)); } catch (_) {}
+        listEl.appendChild(row);
+      });
+    }
+
+    async function renderManageDocs(memberId) {
+      const listEl = document.getElementById('manageDocsList');
+      if (!memberId) {
+        listEl.innerHTML = '<div class="empty-state">Tiada ahli dipilih.</div>';
+        return;
+      }
+
+      const snap = await getDocs(query(docsCol(), where('memberId', '==', memberId)));
+      const docs = snap.docs
+        .map(d => ({ id: d.id, ...d.data() }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      if (docs.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Tiada dokumen untuk dipadam bagi ahli ini.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      docs.forEach(d => {
+        const row = document.createElement('div');
+        row.className = 'details-row';
+        row.innerHTML = `
+          <div>
+            <div class="doc-name">${d.title}</div>
+            <div class="doc-meta">${d.fileName || 'fail'}</div>
+          </div>
+          <button class="mini-btn danger">Padam</button>
+        `;
+        row.querySelector('button').addEventListener('click', async () => {
+          if (!confirm(`Padam dokumen "${d.title}"?`)) return;
+          if (d.storagePath) {
+            try { await deleteObject(ref(storage, d.storagePath)); } catch (_) {}
           }
-          await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', docId));
-          await renderMemberDocs(activeMemberId);
-          await renderFamilyList();
+          await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', d.id));
+          await renderManageDocs(memberId);
         });
         listEl.appendChild(row);
       });
     }
 
+    document.getElementById('manageDocsMemberSelect').addEventListener('change', (e) => {
+      renderManageDocs(e.target.value);
+    });
+
+    async function deleteMember(memberId, nick) {
+      if (!confirm(`Padam profil "${nick}" bersama semua dokumen di cloud?`)) return;
+      const qDocs = await getDocs(query(docsCol(), where('memberId', '==', memberId)));
+      for (const d of qDocs.docs) {
+        const data = d.data();
+        if (data.storagePath) {
+          try { await deleteObject(ref(storage, data.storagePath)); } catch (_) {}
+        }
+        await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', d.id));
+      }
+      await deleteDoc(doc(db, 'vaults', VAULT_ID, 'members', memberId));
+      await refreshAllData();
+    }
+
+    document.getElementById('copyICBtn').addEventListener('click', () => {
+      const icText = document.getElementById('profileIC').textContent;
+      navigator.clipboard.writeText(icText).then(() => {
+        const btn = document.getElementById('copyICBtn');
+        btn.textContent = 'Disalin!';
+        setTimeout(() => btn.textContent = 'Salin', 1500);
+      });
+    });
+
+    document.getElementById('addMemberForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const statusEl = document.getElementById('addMemberStatus');
+      btn.disabled = true;
+      statusEl.textContent = 'Menyimpan ke Firestore...';
+
+      try {
+        await addDoc(membersCol(), {
+          nick: document.getElementById('memberNick').value.trim(),
+          fullName: document.getElementById('memberFullName').value.trim(),
+          ic: document.getElementById('memberIC').value.trim(),
+          relation: document.getElementById('memberRelation').value.trim(),
+          createdAt: Date.now()
+        });
+        e.target.reset();
+        statusEl.textContent = 'Berjaya disimpan!';
+        setTimeout(() => statusEl.textContent = '', 2500);
+        await refreshAllData();
+      } catch (err) {
+        statusEl.textContent = `Ralat: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     document.getElementById('uploadDocForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!activeMemberId) return;
+      const memberId = document.getElementById('uploadMemberSelect').value;
       const title = document.getElementById('docTitle').value.trim();
       const file = document.getElementById('docFile').files[0];
-      if (!file) return;
+      if (!memberId || !file) return;
 
       const btn = e.target.querySelector('button[type="submit"]');
       const statusEl = document.getElementById('uploadStatus');
@@ -820,13 +908,13 @@
       statusEl.textContent = 'Sedang muat naik...';
 
       try {
-        const storagePath = `vaults/${VAULT_ID}/${activeMemberId}/${Date.now()}_${file.name}`;
+        const storagePath = `vaults/${VAULT_ID}/${memberId}/${Date.now()}_${file.name}`;
         const storageRef = ref(storage, storagePath);
         await uploadBytes(storageRef, file);
         const url = await getDownloadURL(storageRef);
 
         await addDoc(docsCol(), {
-          memberId: activeMemberId,
+          memberId,
           title,
           fileName: file.name,
           fileType: file.type,
@@ -836,9 +924,10 @@
         });
 
         e.target.reset();
-        statusEl.textContent = 'Berjaya disimpan!';
+        statusEl.textContent = 'Berjaya diupload ke Cloud!';
         setTimeout(() => statusEl.textContent = '', 2500);
-        await renderMemberDocs(activeMemberId);
+        document.getElementById('manageDocsMemberSelect').value = memberId;
+        await renderManageDocs(memberId);
       } catch (err) {
         statusEl.textContent = `Ralat: ${err.message}`;
       } finally {
@@ -846,7 +935,7 @@
       }
     });
 
-    renderFamilyList();
+    refreshAllData();
   </script>
 </body>
 </html>
