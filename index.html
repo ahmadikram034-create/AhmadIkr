@@ -2,8 +2,18 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AhmadInfo</title>
+
+  <meta name="theme-color" content="#0a0a0d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AhmadInfo" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0d'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23a855f7'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='26' fill='%2309090b'%3EAI%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230a0a0d'/%3E%3Crect x='22' y='22' width='136' height='136' rx='26' fill='%23a855f7'/%3E%3Ctext x='90' y='115' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='72' fill='%2309090b'%3EAI%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22AhmadInfo%22%2C%22short_name%22%3A%22AhmadInfo%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070709%22%2C%22theme_color%22%3A%22%230a0a0d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2714%27%2520fill%3D%27%25230a0a0d%27%2F%3E%253Crect%2520x%3D%278%27%2520y%3D%278%27%2520width%3D%2748%27%2520height%3D%2748%27%2520rx%3D%2710%27%2520fill%3D%27%2523a855f7%27%2F%3E%253Ctext%2520x%3D%2732%27%2520y%3D%2741%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27900%27%2520font-style%3D%27italic%27%2520font-size%3D%2726%27%2520fill%3D%27%252309090b%27%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%3D%22192x192%20512x512%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%2C%22purpose%3D%22any%22%7D%5D%7D' />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,7 +40,7 @@
       color: var(--text);
       font-family: 'Inter', sans-serif;
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom));
       overflow-x: hidden;
     }
 
@@ -38,7 +48,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 18px;
+      padding: calc(14px + env(safe-area-inset-top)) 18px 14px;
       background: #0a0a0d;
       border-bottom: 1px solid var(--border-dim);
       position: sticky;
@@ -101,7 +111,7 @@
       background: #0c0c11;
       border-left: 1.5px solid var(--purple);
       box-shadow: -8px 0 30px rgba(0, 0, 0, 0.7);
-      padding: 20px 18px;
+      padding: calc(20px + env(safe-area-inset-top)) 18px 20px;
       display: flex;
       flex-direction: column;
       gap: 10px;
