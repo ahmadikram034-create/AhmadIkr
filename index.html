@@ -288,6 +288,7 @@
       text-transform: uppercase;
     }
 
+    .btn-skew:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-skew span { display: inline-block; transform: skewX(10deg); }
     .btn-skew.primary { background: var(--purple); color: #09090b; }
 
@@ -314,7 +315,7 @@
       color: #fff;
     }
 
-    .family-role { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .family-role { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 
     .family-arrow {
       font-family: 'Chakra Petch', sans-serif;
@@ -454,7 +455,7 @@
         <form id="addMemberForm">
           <div class="form-group">
             <label for="memberNick">Nama Panggilan</label>
-            <input type="text" id="memberNick" placeholder="Contoh: Ayah / Ibu / Ikram" required />
+            <input type="text" id="memberNick" placeholder="Contoh: Abelong / Ibu / Ikram" required />
           </div>
           <div class="form-group">
             <label for="memberFullName">Nama Penuh</label>
@@ -466,12 +467,13 @@
           </div>
           <div class="form-group">
             <label for="memberRelation">Hubungan</label>
-            <input type="text" id="memberRelation" placeholder="Contoh: Diri Sendiri / Bapa / Ibu" />
+            <input type="text" id="memberRelation" placeholder="Contoh: The First Son / Bapa / Ibu" />
           </div>
           <div class="btn-row">
             <button type="submit" class="btn-skew primary"><span>Simpan Ahli</span></button>
             <button type="button" class="btn-skew" id="cancelAddMemberBtn"><span>Batal</span></button>
           </div>
+          <div class="toast" id="addMemberStatus"></div>
         </form>
       </section>
     </div>
@@ -613,7 +615,7 @@
       messagingSenderId: "441164014876",
       appId: "1:441164014876:web:44704c76fdb62797de06d9",
       measurementId: "G-0KVWZ5VX4K"
-    }; //[cite: 6]
+    };
 
     const VAULT_ID = "ahmadinfo-shared-vault";
     const app = initializeApp(firebaseConfig);
@@ -654,10 +656,13 @@
     });
 
     const addMemberCard = document.getElementById('addMemberCard');
+    const addMemberStatus = document.getElementById('addMemberStatus');
     document.getElementById('toggleAddMemberBtn').addEventListener('click', () => {
+      addMemberStatus.textContent = '';
       addMemberCard.style.display = addMemberCard.style.display === 'none' ? 'block' : 'none';
     });
     document.getElementById('cancelAddMemberBtn').addEventListener('click', () => {
+      addMemberStatus.textContent = '';
       addMemberCard.style.display = 'none';
     });
 
@@ -666,47 +671,56 @@
 
     async function renderFamilyList() {
       const listEl = document.getElementById('familyList');
-      const [mSnap, dSnap] = await Promise.all([
-        getDocs(query(membersCol(), orderBy('createdAt', 'desc'))),
-        getDocs(docsCol())
-      ]);
-      const docs = dSnap.docs.map(d => d.data());
+      try {
+        const mSnap = await getDocs(query(membersCol(), orderBy('createdAt', 'desc')));
+        if (mSnap.empty) {
+          listEl.innerHTML = '<div class="empty-state">Belum ada nama keluarga. Tekan <strong>+ Tambah Ahli</strong>.</div>';
+          return;
+        }
 
-      if (mSnap.empty) {
-        listEl.innerHTML = '<div class="empty-state">Belum ada nama keluarga. Tekan <strong>+ Tambah Ahli</strong>.</div>';
-        return;
+        listEl.innerHTML = '';
+        mSnap.forEach(docSnap => {
+          const m = docSnap.data();
+          const card = document.createElement('div');
+          card.className = 'family-card';
+          card.innerHTML = `
+            <div>
+              <div class="family-nick">${m.nick}</div>
+              <div class="family-role">${m.ic || '-'}</div>
+            </div>
+            <div class="family-arrow">Buka &rsaquo;</div>
+          `;
+          card.addEventListener('click', () => openMemberProfile(docSnap.id));
+          listEl.appendChild(card);
+        });
+      } catch (err) {
+        listEl.innerHTML = `<div class="empty-state">Gagal memuatkan data Firestore: ${err.message}</div>`;
       }
-
-      listEl.innerHTML = '';
-      mSnap.forEach(docSnap => {
-        const m = docSnap.data();
-        const count = docs.filter(d => d.memberId === docSnap.id).length;
-        const card = document.createElement('div');
-        card.className = 'family-card';
-        card.innerHTML = `
-          <div>
-            <div class="family-nick">${m.nick}</div>
-            <div class="family-role">${m.relation || 'Ahli Keluarga'} • ${count} dokumen</div>
-          </div>
-          <div class="family-arrow">Buka &rsaquo;</div>
-        `;
-        card.addEventListener('click', () => openMemberProfile(docSnap.id));
-        listEl.appendChild(card);
-      });
     }
 
     document.getElementById('addMemberForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      await addDoc(membersCol(), {
-        nick: document.getElementById('memberNick').value.trim(),
-        fullName: document.getElementById('memberFullName').value.trim(),
-        ic: document.getElementById('memberIC').value.trim(),
-        relation: document.getElementById('memberRelation').value.trim(),
-        createdAt: Date.now()
-      });
-      e.target.reset();
-      addMemberCard.style.display = 'none';
-      await renderFamilyList();
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      addMemberStatus.textContent = 'Menyimpan ke Firestore...';
+
+      try {
+        await addDoc(membersCol(), {
+          nick: document.getElementById('memberNick').value.trim(),
+          fullName: document.getElementById('memberFullName').value.trim(),
+          ic: document.getElementById('memberIC').value.trim(),
+          relation: document.getElementById('memberRelation').value.trim(),
+          createdAt: Date.now()
+        });
+        e.target.reset();
+        addMemberStatus.textContent = '';
+        addMemberCard.style.display = 'none';
+        await renderFamilyList();
+      } catch (err) {
+        addMemberStatus.textContent = `Ralat: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     async function openMemberProfile(memberId) {
@@ -800,7 +814,9 @@
       const file = document.getElementById('docFile').files[0];
       if (!file) return;
 
+      const btn = e.target.querySelector('button[type="submit"]');
       const statusEl = document.getElementById('uploadStatus');
+      btn.disabled = true;
       statusEl.textContent = 'Sedang muat naik...';
 
       try {
@@ -823,9 +839,10 @@
         statusEl.textContent = 'Berjaya disimpan!';
         setTimeout(() => statusEl.textContent = '', 2500);
         await renderMemberDocs(activeMemberId);
-        await renderFamilyList();
       } catch (err) {
         statusEl.textContent = `Ralat: ${err.message}`;
+      } finally {
+        btn.disabled = false;
       }
     });
 
