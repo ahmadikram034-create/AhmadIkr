@@ -13,7 +13,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0d'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23a855f7'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='26' fill='%2309090b'%3EAI%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230a0a0d'/%3E%3Crect x='22' y='22' width='136' height='136' rx='26' fill='%23a855f7'/%3E%3Ctext x='90' y='115' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='72' fill='%2309090b'%3EAI%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22AhmadInfo%22%2C%22short_name%22%3A%22AhmadInfo%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070709%22%2C%22theme_color%22%3A%22%230a0a0d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2714%27%2520fill%3D%27%230a0a0d%27%2F%3E%253Crect%2520x%3D%278%27%2520y%3D%278%27%2520width%3D%2748%27%2520height%3D%2748%27%2520rx%3D%2710%27%2520fill%3D%27%23a855f7%27%2F%3E%253Ctext%2520x%3D%2732%27%2520y%3D%2741%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27900%27%2520font-style%3D%27italic%27%2520font-size%3D%2726%27%2520fill%3D%27%2309090b%27%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%3D%22192x192%20512x512%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%2C%22purpose%3D%22any%22%7D%5D%7D' />
+  <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22AhmadInfo%22%2C%22short_name%22%3A%22AhmadInfo%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070709%22%2C%22theme_color%22%3A%22%230a0a0d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2714%27%2520fill%3D%27%25230a0a0d%27%2F%3E%253Crect%2520x%3D%278%27%2520y%3D%278%27%2520width%3D%2748%27%2520height%3D%2748%27%2520rx%3D%2710%27%2520fill%3D%27%2523a855f7%27%2F%3E%253Ctext%2520x%3D%2732%27%2520y%3D%2741%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27900%27%2520font-style%3D%27italic%27%2520font-size%3D%2726%27%2520fill%3D%27%252309090b%27%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%3D%22192x192%20512x512%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%2C%22purpose%3D%22any%22%7D%5D%7D' />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -456,6 +456,75 @@
       color: #fff;
     }
 
+    .meta-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+    .meta-pill {
+      background: #121218;
+      border: 1px solid var(--border-dim);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .meta-pill-val {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--purple-bright);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .gpa-chart {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 120px;
+      padding: 12px 8px 6px;
+      background: #121218;
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+    }
+
+    .gpa-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+
+    .gpa-bar-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: flex-end;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .gpa-bar-fill {
+      width: 100%;
+      background: linear-gradient(180deg, var(--purple-bright), var(--purple));
+      border-radius: 6px 6px 0 0;
+      min-height: 4%;
+      transition: height 0.25s ease;
+    }
+
+    .gpa-bar-lbl {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .gpa-bar-num {
+      font-size: 0.68rem;
+      color: #fff;
+      font-weight: 600;
+    }
+
     .sem-card {
       background: #121218;
       border: 1px solid var(--border-dim);
@@ -486,6 +555,7 @@
       border-radius: 8px;
       border: 1px solid var(--border-dim);
       background: #0a0a0e;
+      cursor: zoom-in;
     }
 
     .sem-editor {
@@ -497,6 +567,28 @@
     }
 
     .sem-editor.open { display: flex; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 12px;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 10px;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+    }
 
     .empty-state { text-align: center; padding: 24px 10px; color: var(--muted); font-size: 0.85rem; }
 
@@ -537,6 +629,14 @@
     <button class="nav-item" data-target="memories"><span>Memories</span></button>
     <button class="nav-item" data-target="setting"><span>Setting</span></button>
   </aside>
+
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="Paparan penuh slip" />
+    <div class="mini-actions">
+      <a class="mini-btn" id="lightboxLink" href="#" target="_blank" rel="noopener">Buka Tab Baru</a>
+      <button type="button" class="mini-btn danger" id="lightboxClose">Tutup</button>
+    </div>
+  </div>
 
   <main class="container">
     <!-- HOME -->
@@ -580,7 +680,7 @@
           <div class="status-label">DIPLOMA TRANSCRIPT</div>
           <h1 class="status-title">RESULT 6 SEM</h1>
           <p class="status-desc">
-            Keputusan GPA, gambar slip/transkrip (link Drive), dan catatan yang boleh diedit.
+            Keputusan GPA, graf kemajuan, slip/transkrip, dan catatan yang boleh diedit.
           </p>
         </div>
       </section>
@@ -594,6 +694,54 @@
           <div class="doc-meta">SEM DIREKOD</div>
           <div class="cgpa-val" id="semCountValue">0 / 6</div>
         </div>
+      </section>
+
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Ringkasan Akademik</h2>
+          <button type="button" class="mini-btn" id="toggleAcademicMetaBtn">Edit</button>
+        </div>
+        <div class="meta-grid-3">
+          <div class="meta-pill">
+            <div class="doc-meta">NO. MATRIK</div>
+            <div class="meta-pill-val" id="metaMatrik">-</div>
+          </div>
+          <div class="meta-pill">
+            <div class="doc-meta">MUET</div>
+            <div class="meta-pill-val" id="metaMuet">-</div>
+          </div>
+          <div class="meta-pill">
+            <div class="doc-meta">TARGET</div>
+            <div class="meta-pill-val" id="metaTarget">-</div>
+          </div>
+        </div>
+        <form id="academicMetaForm" class="sem-editor">
+          <div class="form-group" style="margin:0;">
+            <label for="inputMatrik">No. Matrik</label>
+            <input type="text" id="inputMatrik" placeholder="Contoh: IKM2401XXXX" />
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <div class="form-group" style="margin:0;">
+              <label for="inputMuet">Band MUET</label>
+              <input type="text" id="inputMuet" placeholder="Contoh: Band 4.0" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="inputTarget">Target CGPA</label>
+              <input type="number" step="0.01" min="0" max="4" id="inputTarget" placeholder="Contoh: 3.70" />
+            </div>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <button type="submit" class="btn-skew primary"><span>Simpan Info</span></button>
+            <button type="button" class="btn-skew" id="cancelAcademicMetaBtn"><span>Batal</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Graf GPA (Sem 1 - 6)</h2>
+        </div>
+        <div class="gpa-chart" id="gpaChart"></div>
       </section>
 
       <section class="details-card">
@@ -688,7 +836,7 @@
         <div>
           <div class="status-label">PENGURUSAN DATA</div>
           <h1 class="status-title">SETTING</h1>
-          <p class="status-desc">Tambah ahli, urus nombor telefon, simpan link dokumen, dan padam rekod.</p>
+          <p class="status-desc">Tambah &amp; edit ahli, urus nombor telefon, simpan link dokumen, dan padam rekod.</p>
         </div>
       </section>
 
@@ -700,6 +848,41 @@
         <p class="doc-meta">Upload fail PDF/gambar ke folder yang dikongsi, kemudian salin link fail &amp; tampal di borang bawah.</p>
       </section>
 
+      <!-- Edit Profil Ahli Sedia Ada -->
+      <section class="highlight-card">
+        <div class="highlight-header">
+          <strong>Edit Profil Ahli:</strong> kemas kini nama panggilan, nama penuh, no. IC, atau hubungan.
+        </div>
+        <form id="editMemberForm">
+          <div class="form-group">
+            <label for="editMemberSelect">Pilih Ahli Keluarga</label>
+            <select id="editMemberSelect"></select>
+          </div>
+          <div class="form-group">
+            <label for="editMemberNick">Nama Panggilan</label>
+            <input type="text" id="editMemberNick" required />
+          </div>
+          <div class="form-group">
+            <label for="editMemberFullName">Nama Penuh</label>
+            <input type="text" id="editMemberFullName" required />
+          </div>
+          <div class="form-group">
+            <label for="editMemberIC">No. IC</label>
+            <input type="text" id="editMemberIC" required />
+          </div>
+          <div class="form-group">
+            <label for="editMemberRelation">Hubungan</label>
+            <input type="text" id="editMemberRelation" />
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-skew primary"><span>Kemaskini Profil</span></button>
+            <button type="button" class="btn-skew" id="reloadEditMemberBtn"><span>Muat Semula</span></button>
+          </div>
+          <div class="toast" id="editMemberStatus"></div>
+        </form>
+      </section>
+
+      <!-- Tambah Ahli Keluarga -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>+ Tambah Ahli Keluarga:</strong> boleh tambah 1, 2 atau 3+ nombor telefon.
@@ -738,6 +921,7 @@
         </form>
       </section>
 
+      <!-- Urus No. Telefon Ahli Sedia Ada -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>Urus No. Telefon Ahli:</strong> tambah nombor baharu atau buang nombor lama.
@@ -755,6 +939,7 @@
         <div class="toast" id="phoneManageStatus"></div>
       </section>
 
+      <!-- Tambah Link Dokumen -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>+ Tambah Dokumen:</strong> pilih ahli &amp; tampal link fail.
@@ -780,6 +965,7 @@
         </form>
       </section>
 
+      <!-- Padam Profil & Dokumen -->
       <section class="details-card">
         <div class="details-header">
           <h2 class="details-title">Padam Profil</h2>
@@ -835,6 +1021,7 @@
 
     let cachedMembers = [];
     let cachedResults = {};
+    let cachedAcademicMeta = { matric: '', muet: '', targetCgpa: '' };
     const openEditors = new Set();
 
     const sidebar = document.getElementById('sidebar');
@@ -868,9 +1055,21 @@
       });
     });
 
+    const lightbox = document.getElementById('lightbox');
+    function openLightbox(imgSrc, rawUrl) {
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightboxLink').href = rawUrl;
+      lightbox.classList.add('open');
+    }
+    document.getElementById('lightboxClose').addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
+
     const membersCol = () => collection(db, 'vaults', VAULT_ID, 'members');
     const docsCol = () => collection(db, 'vaults', VAULT_ID, 'documents');
     const resultsCol = () => collection(db, 'vaults', VAULT_ID, 'results');
+    const academicMetaDoc = () => doc(db, 'vaults', VAULT_ID, 'meta', 'academic');
 
     function addNewMemberPhoneRow(label = 'Utama', number = '') {
       const container = document.getElementById('newMemberPhonesContainer');
@@ -935,16 +1134,85 @@
       return id ? `https://lh3.googleusercontent.com/d/${id}` : url;
     }
 
+    function renderAcademicMetaUI() {
+      document.getElementById('metaMatrik').textContent = cachedAcademicMeta.matric || '-';
+      document.getElementById('metaMuet').textContent = cachedAcademicMeta.muet || '-';
+      document.getElementById('metaTarget').textContent = cachedAcademicMeta.targetCgpa !== '' && cachedAcademicMeta.targetCgpa !== undefined
+        ? Number(cachedAcademicMeta.targetCgpa).toFixed(2)
+        : '-';
+      document.getElementById('inputMatrik').value = cachedAcademicMeta.matric || '';
+      document.getElementById('inputMuet').value = cachedAcademicMeta.muet || '';
+      document.getElementById('inputTarget').value = cachedAcademicMeta.targetCgpa ?? '';
+    }
+
+    function renderGpaChart() {
+      const chart = document.getElementById('gpaChart');
+      chart.innerHTML = '';
+      for (let sem = 1; sem <= 6; sem++) {
+        const item = cachedResults[`sem-${sem}`];
+        const raw = item?.gpa;
+        const hasVal = raw !== '' && raw !== null && raw !== undefined && !Number.isNaN(Number(raw));
+        const val = hasVal ? Math.max(0, Math.min(4, Number(raw))) : 0;
+        const pct = hasVal ? (val / 4) * 100 : 0;
+
+        const col = document.createElement('div');
+        col.className = 'gpa-bar-col';
+        col.innerHTML = `
+          <div class="gpa-bar-num">${hasVal ? val.toFixed(2) : '-'}</div>
+          <div class="gpa-bar-wrap">
+            <div class="gpa-bar-fill" style="height:${pct}%;"></div>
+          </div>
+          <div class="gpa-bar-lbl">S${sem}</div>
+        `;
+        chart.appendChild(col);
+      }
+    }
+
+    document.getElementById('toggleAcademicMetaBtn').addEventListener('click', () => {
+      document.getElementById('academicMetaForm').classList.toggle('open');
+    });
+
+    document.getElementById('cancelAcademicMetaBtn').addEventListener('click', () => {
+      renderAcademicMetaUI();
+      document.getElementById('academicMetaForm').classList.remove('open');
+    });
+
+    document.getElementById('academicMetaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const targetRaw = document.getElementById('inputTarget').value.trim();
+      const payload = {
+        matric: document.getElementById('inputMatrik').value.trim(),
+        muet: document.getElementById('inputMuet').value.trim(),
+        targetCgpa: targetRaw === '' ? '' : Number(targetRaw)
+      };
+      const toast = document.getElementById('resultGlobalToast');
+      toast.textContent = 'Menyimpan info akademik...';
+      try {
+        await setDoc(academicMetaDoc(), payload, { merge: true });
+        cachedAcademicMeta = payload;
+        renderAcademicMetaUI();
+        document.getElementById('academicMetaForm').classList.remove('open');
+        toast.textContent = 'Info akademik disimpan!';
+        setTimeout(() => (toast.textContent = ''), 2000);
+      } catch (err) {
+        toast.textContent = `Ralat: ${err.message}`;
+      }
+    });
+
     async function refreshResults() {
       const listEl = document.getElementById('semesterList');
       try {
-        const snap = await getDocs(resultsCol());
+        const [snap, metaSnap] = await Promise.all([getDocs(resultsCol()), getDoc(academicMetaDoc())]);
         cachedResults = {};
         snap.docs.forEach(d => { cachedResults[d.id] = d.data(); });
+        if (metaSnap.exists()) cachedAcademicMeta = { ...cachedAcademicMeta, ...metaSnap.data() };
       } catch (err) {
         listEl.innerHTML = `<div class="empty-state">Gagal memuatkan result: ${err.message}</div>`;
         return;
       }
+
+      renderAcademicMetaUI();
+      renderGpaChart();
 
       const gpas = [];
       for (let sem = 1; sem <= 6; sem++) {
@@ -982,8 +1250,9 @@
           ${data.imageUrl ? `
             <div>
               <img class="sem-img" src="${imgSrc}" alt="Slip Semester ${sem}" loading="lazy" onerror="this.style.display='none'" />
-              <div style="margin-top:6px;">
-                <a class="mini-btn" href="${data.imageUrl}" target="_blank" rel="noopener">Buka Gambar &rsaquo;</a>
+              <div style="margin-top:6px; display:flex; gap:6px;">
+                <button type="button" class="mini-btn zoom-slip-btn">Buka Penuh</button>
+                <a class="mini-btn" href="${data.imageUrl}" target="_blank" rel="noopener">Tab Baru &rsaquo;</a>
               </div>
             </div>
           ` : ''}
@@ -1006,6 +1275,11 @@
             </div>
           </form>
         `;
+
+        const imgEl = card.querySelector('.sem-img');
+        if (imgEl) imgEl.addEventListener('click', () => openLightbox(imgSrc, data.imageUrl));
+        const zoomBtn = card.querySelector('.zoom-slip-btn');
+        if (zoomBtn) zoomBtn.addEventListener('click', () => openLightbox(imgSrc, data.imageUrl));
 
         card.querySelector(`[data-edit="${key}"]`).addEventListener('click', () => {
           if (openEditors.has(key)) openEditors.delete(key);
@@ -1048,6 +1322,56 @@
         listEl.appendChild(card);
       }
     }
+
+    function fillEditMemberForm(memberId) {
+      const m = cachedMembers.find(item => item.id === memberId);
+      if (!m) {
+        document.getElementById('editMemberNick').value = '';
+        document.getElementById('editMemberFullName').value = '';
+        document.getElementById('editMemberIC').value = '';
+        document.getElementById('editMemberRelation').value = '';
+        return;
+      }
+      document.getElementById('editMemberNick').value = m.nick || '';
+      document.getElementById('editMemberFullName').value = m.fullName || '';
+      document.getElementById('editMemberIC').value = m.ic || '';
+      document.getElementById('editMemberRelation').value = m.relation || '';
+    }
+
+    document.getElementById('editMemberSelect').addEventListener('change', (e) => {
+      fillEditMemberForm(e.target.value);
+    });
+
+    document.getElementById('reloadEditMemberBtn').addEventListener('click', () => {
+      fillEditMemberForm(document.getElementById('editMemberSelect').value);
+    });
+
+    document.getElementById('editMemberForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const memberId = document.getElementById('editMemberSelect').value;
+      if (!memberId) return;
+
+      const btn = e.target.querySelector('button[type="submit"]');
+      const statusEl = document.getElementById('editMemberStatus');
+      btn.disabled = true;
+      statusEl.textContent = 'Mengemaskini profil...';
+
+      try {
+        await updateDoc(doc(db, 'vaults', VAULT_ID, 'members', memberId), {
+          nick: document.getElementById('editMemberNick').value.trim(),
+          fullName: document.getElementById('editMemberFullName').value.trim(),
+          ic: document.getElementById('editMemberIC').value.trim(),
+          relation: document.getElementById('editMemberRelation').value.trim()
+        });
+        statusEl.textContent = 'Profil berjaya dikemaskini!';
+        setTimeout(() => (statusEl.textContent = ''), 2200);
+        await refreshAllData();
+      } catch (err) {
+        statusEl.textContent = `Ralat: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
 
     function renderExistingPhonesManager(memberId) {
       const container = document.getElementById('existingPhonesList');
@@ -1120,6 +1444,7 @@
       const uploadSelect = document.getElementById('uploadMemberSelect');
       const manageDocsSelect = document.getElementById('manageDocsMemberSelect');
       const phoneMemberSelect = document.getElementById('phoneMemberSelect');
+      const editMemberSelect = document.getElementById('editMemberSelect');
 
       try {
         const snap = await getDocs(query(membersCol(), orderBy('createdAt', 'desc')));
@@ -1131,6 +1456,8 @@
           uploadSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
           manageDocsSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
           phoneMemberSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
+          editMemberSelect.innerHTML = '<option value="">-- Tiada ahli --</option>';
+          fillEditMemberForm('');
           document.getElementById('existingPhonesList').innerHTML = '';
           document.getElementById('manageDocsList').innerHTML = '<div class="empty-state">Tiada dokumen.</div>';
           return;
@@ -1154,6 +1481,7 @@
         const prevUploadVal = uploadSelect.value;
         const prevManageVal = manageDocsSelect.value;
         const prevPhoneVal = phoneMemberSelect.value;
+        const prevEditVal = editMemberSelect.value;
         const optionsHtml = cachedMembers
           .map(m => `<option value="${m.id}">${m.nick} (${m.ic || '-'})</option>`)
           .join('');
@@ -1161,11 +1489,14 @@
         uploadSelect.innerHTML = optionsHtml;
         manageDocsSelect.innerHTML = optionsHtml;
         phoneMemberSelect.innerHTML = optionsHtml;
+        editMemberSelect.innerHTML = optionsHtml;
 
         if (prevUploadVal && cachedMembers.some(m => m.id === prevUploadVal)) uploadSelect.value = prevUploadVal;
         if (prevManageVal && cachedMembers.some(m => m.id === prevManageVal)) manageDocsSelect.value = prevManageVal;
         if (prevPhoneVal && cachedMembers.some(m => m.id === prevPhoneVal)) phoneMemberSelect.value = prevPhoneVal;
+        if (prevEditVal && cachedMembers.some(m => m.id === prevEditVal)) editMemberSelect.value = prevEditVal;
 
+        fillEditMemberForm(editMemberSelect.value);
         renderExistingPhonesManager(phoneMemberSelect.value);
 
         manageMembersEl.innerHTML = '';
