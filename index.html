@@ -13,7 +13,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0d'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23a855f7'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='26' fill='%2309090b'%3EAI%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230a0a0d'/%3E%3Crect x='22' y='22' width='136' height='136' rx='26' fill='%23a855f7'/%3E%3Ctext x='90' y='115' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='72' fill='%2309090b'%3EAI%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22AhmadInfo%22%2C%22short_name%22%3A%22AhmadInfo%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070709%22%2C%22theme_color%22%3A%22%230a0a0d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2714%27%2520fill%3D%27%25230a0a0d%27%2F%3E%253Crect%2520x%3D%278%27%2520y%3D%278%27%2520width%3D%2748%27%2520height%3D%2748%27%2520rx%3D%2710%27%2520fill%3D%27%2523a855f7%27%2F%3E%253Ctext%2520x%3D%2732%27%2520y%3D%2741%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27900%27%2520font-style%3D%27italic%27%2520font-size%3D%2726%27%2520fill%3D%27%252309090b%27%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%3D%22192x192%20512x512%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%2C%22purpose%3D%22any%22%7D%5D%7D' />
+  <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22AhmadInfo%22%2C%22short_name%22%3A%22AhmadInfo%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070709%22%2C%22theme_color%22%3A%22%230a0a0d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2714%27%2520fill%3D%27%230a0a0d%27%2F%3E%253Crect%2520x%3D%278%27%2520y%3D%278%27%2520width%3D%2748%27%2520height%3D%2748%27%2520rx%3D%2710%27%2520fill%3D%27%23a855f7%27%2F%3E%253Ctext%2520x%3D%2732%27%2520y%3D%2741%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27900%27%2520font-style%3D%27italic%27%2520font-size%3D%2726%27%2520fill%3D%27%2309090b%27%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%3D%22192x192%20512x512%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%2C%22purpose%3D%22any%22%7D%5D%7D' />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -267,7 +267,7 @@
       letter-spacing: 0.04em;
     }
 
-    input[type="text"], input[type="url"], input[type="number"], input[type="tel"], select, textarea {
+    input[type="text"], input[type="url"], input[type="number"], input[type="tel"], input[type="date"], select, textarea {
       width: 100%;
       background: #0a0a0e;
       color: var(--text);
@@ -285,6 +285,14 @@
     .phone-row-input {
       display: grid;
       grid-template-columns: 105px 1fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .photo-row-input {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 6px;
       margin-bottom: 8px;
       align-items: center;
@@ -568,6 +576,53 @@
 
     .sem-editor.open { display: flex; }
 
+    .company-banner {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: #121218;
+      border: 1px solid var(--border-dim);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .company-logo-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      border: 1px dashed rgba(168, 85, 247, 0.5);
+      background: #0a0a0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: zoom-in;
+    }
+
+    .company-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 4px;
+    }
+
+    .photo-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border-dim);
+      background: #0a0a0e;
+      cursor: zoom-in;
+    }
+
     .lightbox {
       position: fixed;
       inset: 0;
@@ -626,12 +681,13 @@
     </div>
     <button class="nav-item active" data-target="home"><span>Home</span></button>
     <button class="nav-item" data-target="result"><span>Result</span></button>
+    <button class="nav-item" data-target="intern"><span>Intern</span></button>
     <button class="nav-item" data-target="memories"><span>Memories</span></button>
     <button class="nav-item" data-target="setting"><span>Setting</span></button>
   </aside>
 
   <div class="lightbox" id="lightbox">
-    <img id="lightboxImg" src="" alt="Paparan penuh slip" />
+    <img id="lightboxImg" src="" alt="Paparan penuh" />
     <div class="mini-actions">
       <a class="mini-btn" id="lightboxLink" href="#" target="_blank" rel="noopener">Buka Tab Baru</a>
       <button type="button" class="mini-btn danger" id="lightboxClose">Tutup</button>
@@ -753,53 +809,108 @@
       </section>
     </div>
 
-    <!-- PROFIL AHLI -->
-    <div class="page-section" id="page-member">
-      <button class="back-btn" id="backToHomeBtn">&larr; Kembali ke Home</button>
-
+    <!-- INTERNSHIP -->
+    <div class="page-section" id="page-intern">
       <section class="status-card">
         <div class="skew-icon">
           <svg viewBox="0 0 24 24">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-            <circle cx="12" cy="7" r="4"></circle>
+            <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+            <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
           </svg>
         </div>
-        <div style="flex:1;">
-          <div class="status-label" id="profileRelation">PROFIL KELUARGA</div>
-          <h1 class="status-title" id="profileNick">NAMA</h1>
-          <p class="status-desc" id="profileFullNameHeader">Nama Penuh</p>
+        <div>
+          <div class="status-label">INDUSTRIAL TRAINING</div>
+          <h1 class="status-title">INTERNSHIP LOG</h1>
+          <p class="status-desc">
+            Profil syarikat, logo, tempoh intern, dan gambar tugasan harian untuk rujukan report.
+          </p>
         </div>
       </section>
 
       <section class="details-card">
         <div class="details-header">
-          <h2 class="details-title">Info Peribadi</h2>
+          <h2 class="details-title">Info Syarikat</h2>
+          <button type="button" class="mini-btn" id="toggleCompanyFormBtn">Edit</button>
         </div>
-        <div class="details-row">
-          <div class="doc-meta">Nama Penuh</div>
-          <div class="info-value" id="profileFullName">-</div>
-        </div>
-        <div class="details-row">
-          <div class="doc-meta">No. IC</div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <div class="info-value" id="profileIC">-</div>
-            <button class="mini-btn" id="copyICBtn">Salin</button>
+
+        <div class="company-banner">
+          <div class="company-logo-box" id="companyLogoBox" title="Klik untuk buka logo">
+            <span class="doc-meta" id="companyLogoPlaceholder">LOGO</span>
+            <img id="companyLogoImg" src="" alt="Logo Syarikat" style="display:none;" />
+          </div>
+          <div style="flex:1; min-width:0;">
+            <div class="doc-name" id="internCompanyName">Belum ditetapkan</div>
+            <div class="doc-meta" id="internDateRange">Tarikh mula - tamat</div>
+            <div class="status-label" style="margin-top:4px;" id="internDurationText">Tempoh: -</div>
           </div>
         </div>
+
+        <form id="companyMetaForm" class="sem-editor">
+          <div class="form-group" style="margin:0;">
+            <label for="internCompanyInput">Nama Syarikat</label>
+            <input type="text" id="internCompanyInput" placeholder="Contoh: Euden Technology (M) Sdn Bhd" />
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label for="internLogoInput">Link Logo Syarikat (Google Drive / URL)</label>
+            <input type="url" id="internLogoInput" placeholder="https://drive.google.com/file/d/..." />
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <div class="form-group" style="margin:0;">
+              <label for="internStartInput">Tarikh Mula</label>
+              <input type="date" id="internStartInput" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="internEndInput">Tarikh Tamat</label>
+              <input type="date" id="internEndInput" />
+            </div>
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <button type="submit" class="btn-skew primary"><span>Simpan Syarikat</span></button>
+            <button type="button" class="btn-skew" id="cancelCompanyFormBtn"><span>Batal</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="highlight-card">
+        <div class="highlight-header">
+          <strong>+ Log Harian Intern:</strong> tambah tarikh, tugasan, dan berbilang gambar hari tersebut.
+        </div>
+        <form id="addInternLogForm">
+          <div class="btn-row" style="margin:0 0 12px;">
+            <div class="form-group" style="margin:0;">
+              <label for="internLogDate">Tarikh</label>
+              <input type="date" id="internLogDate" required />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="internLogTitle">Tajuk / Fokus</label>
+              <input type="text" id="internLogTitle" placeholder="Contoh: Setup VM / Kabel" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="internLogNotes">Catatan Tugasan (Untuk Report)</label>
+            <textarea id="internLogNotes" placeholder="Ringkasan kerja yang dilakukan hari ini..."></textarea>
+          </div>
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <label style="margin:0;">Gambar Hari Ini (Link Drive)</label>
+              <button type="button" class="mini-btn" id="addInternPhotoBtn">+ Tambah Gambar</button>
+            </div>
+            <div id="internPhotoRows"></div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-skew primary"><span>Simpan Log Hari</span></button>
+            <button type="reset" class="btn-skew" id="resetInternLogBtn"><span>Kosongkan</span></button>
+          </div>
+          <div class="toast" id="internLogStatus"></div>
+        </form>
       </section>
 
       <section class="details-card">
         <div class="details-header">
-          <h2 class="details-title">No. Telefon</h2>
+          <h2 class="details-title">Rekod Harian</h2>
+          <input type="text" id="internSearchInput" placeholder="Cari tarikh / tajuk..." style="max-width:190px; padding:7px 10px; font-size:0.8rem;" />
         </div>
-        <div id="profilePhoneList"></div>
-      </section>
-
-      <section class="details-card">
-        <div class="details-header">
-          <h2 class="details-title">Dokumen Tersimpan</h2>
-        </div>
-        <div id="memberDocList"></div>
+        <div id="internLogsList" class="family-grid"></div>
       </section>
     </div>
 
@@ -848,7 +959,6 @@
         <p class="doc-meta">Upload fail PDF/gambar ke folder yang dikongsi, kemudian salin link fail &amp; tampal di borang bawah.</p>
       </section>
 
-      <!-- Edit Profil Ahli Sedia Ada -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>Edit Profil Ahli:</strong> kemas kini nama panggilan, nama penuh, no. IC, atau hubungan.
@@ -882,7 +992,6 @@
         </form>
       </section>
 
-      <!-- Tambah Ahli Keluarga -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>+ Tambah Ahli Keluarga:</strong> boleh tambah 1, 2 atau 3+ nombor telefon.
@@ -921,7 +1030,6 @@
         </form>
       </section>
 
-      <!-- Urus No. Telefon Ahli Sedia Ada -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>Urus No. Telefon Ahli:</strong> tambah nombor baharu atau buang nombor lama.
@@ -939,7 +1047,6 @@
         <div class="toast" id="phoneManageStatus"></div>
       </section>
 
-      <!-- Tambah Link Dokumen -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>+ Tambah Dokumen:</strong> pilih ahli &amp; tampal link fail.
@@ -965,7 +1072,6 @@
         </form>
       </section>
 
-      <!-- Padam Profil & Dokumen -->
       <section class="details-card">
         <div class="details-header">
           <h2 class="details-title">Padam Profil</h2>
@@ -1022,6 +1128,8 @@
     let cachedMembers = [];
     let cachedResults = {};
     let cachedAcademicMeta = { matric: '', muet: '', targetCgpa: '' };
+    let cachedCompanyMeta = { companyName: '', logoUrl: '', startDate: '', endDate: '' };
+    let cachedInternLogs = [];
     const openEditors = new Set();
 
     const sidebar = document.getElementById('sidebar');
@@ -1069,8 +1177,221 @@
     const membersCol = () => collection(db, 'vaults', VAULT_ID, 'members');
     const docsCol = () => collection(db, 'vaults', VAULT_ID, 'documents');
     const resultsCol = () => collection(db, 'vaults', VAULT_ID, 'results');
+    const internLogsCol = () => collection(db, 'vaults', VAULT_ID, 'intern_logs');
     const academicMetaDoc = () => doc(db, 'vaults', VAULT_ID, 'meta', 'academic');
+    const companyMetaDoc = () => doc(db, 'vaults', VAULT_ID, 'meta', 'internship');
 
+    function getDriveFileId(url) {
+      const m = (url || '').match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || (url || '').match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      return m ? m[1] : null;
+    }
+
+    function getDriveDownloadUrl(url) {
+      const id = getDriveFileId(url);
+      return id ? `https://drive.google.com/uc?export=download&id=${id}` : url;
+    }
+
+    function getDriveImageUrl(url) {
+      if (!url) return '';
+      const id = getDriveFileId(url);
+      return id ? `https://lh3.googleusercontent.com/d/${id}` : url;
+    }
+
+    // --- INTERNSHIP ---
+    function computeDurationText(startStr, endStr) {
+      if (!startStr || !endStr) return 'Tempoh: -';
+      const s = new Date(startStr);
+      const e = new Date(endStr);
+      if (Number.isNaN(s) || Number.isNaN(e) || e < s) return 'Tempoh: -';
+      const days = Math.round((e - s) / 86400000) + 1;
+      const weeks = (days / 7).toFixed(1);
+      return `Tempoh: ${days} hari (~${weeks} minggu)`;
+    }
+
+    function renderCompanyUI() {
+      document.getElementById('internCompanyName').textContent = cachedCompanyMeta.companyName || 'Belum ditetapkan';
+      const range = (cachedCompanyMeta.startDate || cachedCompanyMeta.endDate)
+        ? `${cachedCompanyMeta.startDate || '?'} hingga ${cachedCompanyMeta.endDate || '?'}`
+        : 'Tarikh mula - tamat';
+      document.getElementById('internDateRange').textContent = range;
+      document.getElementById('internDurationText').textContent = computeDurationText(cachedCompanyMeta.startDate, cachedCompanyMeta.endDate);
+
+      const logoImg = document.getElementById('companyLogoImg');
+      const placeholder = document.getElementById('companyLogoPlaceholder');
+      if (cachedCompanyMeta.logoUrl) {
+        logoImg.src = getDriveImageUrl(cachedCompanyMeta.logoUrl);
+        logoImg.style.display = 'block';
+        placeholder.style.display = 'none';
+      } else {
+        logoImg.style.display = 'none';
+        placeholder.style.display = 'block';
+      }
+
+      document.getElementById('internCompanyInput').value = cachedCompanyMeta.companyName || '';
+      document.getElementById('internLogoInput').value = cachedCompanyMeta.logoUrl || '';
+      document.getElementById('internStartInput').value = cachedCompanyMeta.startDate || '';
+      document.getElementById('internEndInput').value = cachedCompanyMeta.endDate || '';
+    }
+
+    document.getElementById('companyLogoBox').addEventListener('click', () => {
+      if (!cachedCompanyMeta.logoUrl) return;
+      openLightbox(getDriveImageUrl(cachedCompanyMeta.logoUrl), cachedCompanyMeta.logoUrl);
+    });
+
+    document.getElementById('toggleCompanyFormBtn').addEventListener('click', () => {
+      document.getElementById('companyMetaForm').classList.toggle('open');
+    });
+
+    document.getElementById('cancelCompanyFormBtn').addEventListener('click', () => {
+      renderCompanyUI();
+      document.getElementById('companyMetaForm').classList.remove('open');
+    });
+
+    document.getElementById('companyMetaForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        companyName: document.getElementById('internCompanyInput').value.trim(),
+        logoUrl: document.getElementById('internLogoInput').value.trim(),
+        startDate: document.getElementById('internStartInput').value,
+        endDate: document.getElementById('internEndInput').value
+      };
+      await setDoc(companyMetaDoc(), payload, { merge: true });
+      cachedCompanyMeta = payload;
+      renderCompanyUI();
+      document.getElementById('companyMetaForm').classList.remove('open');
+    });
+
+    function addInternPhotoRow(url = '') {
+      const container = document.getElementById('internPhotoRows');
+      const row = document.createElement('div');
+      row.className = 'photo-row-input';
+      row.innerHTML = `
+        <input type="url" class="intern-photo-url" placeholder="https://drive.google.com/file/d/..." value="${url}" />
+        <button type="button" class="mini-btn danger remove-photo-row">&times;</button>
+      `;
+      row.querySelector('.remove-photo-row').addEventListener('click', () => {
+        if (container.children.length > 1) row.remove();
+      });
+      container.appendChild(row);
+    }
+
+    function resetInternPhotoRows() {
+      const container = document.getElementById('internPhotoRows');
+      container.innerHTML = '';
+      addInternPhotoRow('');
+    }
+
+    document.getElementById('addInternPhotoBtn').addEventListener('click', () => addInternPhotoRow(''));
+    document.getElementById('resetInternLogBtn').addEventListener('click', () => setTimeout(resetInternPhotoRows, 0));
+    resetInternPhotoRows();
+
+    function renderInternLogsList() {
+      const listEl = document.getElementById('internLogsList');
+      const qText = (document.getElementById('internSearchInput').value || '').trim().toLowerCase();
+      const filtered = cachedInternLogs.filter(item => {
+        if (!qText) return true;
+        return (item.date || '').toLowerCase().includes(qText)
+          || (item.title || '').toLowerCase().includes(qText)
+          || (item.notes || '').toLowerCase().includes(qText);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Belum ada rekod harian intern.</div>';
+        return;
+      }
+
+      listEl.innerHTML = '';
+      filtered.forEach(item => {
+        const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
+        const card = document.createElement('div');
+        card.className = 'sem-card';
+        card.innerHTML = `
+          <div class="sem-top">
+            <div>
+              <div class="family-nick">${item.title || 'Tugasan Harian'}</div>
+              <div class="doc-meta">${item.date || '-'}</div>
+            </div>
+            <div class="mini-actions">
+              <button type="button" class="mini-btn copy-report-btn">Salin</button>
+              <button type="button" class="mini-btn danger del-log-btn">Padam</button>
+            </div>
+          </div>
+          ${item.notes ? `<div class="sem-note">${item.notes}</div>` : ''}
+          ${photos.length ? `
+            <div class="photo-grid-3">
+              ${photos.map(u => `<img class="photo-thumb" src="${getDriveImageUrl(u)}" data-raw="${u}" alt="Gambar intern" loading="lazy" onerror="this.style.opacity='0.35'" />`).join('')}
+            </div>
+          ` : ''}
+        `;
+
+        card.querySelectorAll('.photo-thumb').forEach(img => {
+          img.addEventListener('click', () => openLightbox(img.src, img.dataset.raw));
+        });
+
+        card.querySelector('.copy-report-btn').addEventListener('click', (ev) => {
+          const text = `[${item.date}] ${item.title}\n${item.notes || ''}`.trim();
+          navigator.clipboard.writeText(text).then(() => {
+            const btn = ev.currentTarget;
+            btn.textContent = 'Disalin!';
+            setTimeout(() => (btn.textContent = 'Salin'), 1400);
+          });
+        });
+
+        card.querySelector('.del-log-btn').addEventListener('click', async () => {
+          if (!confirm(`Padam log intern "${item.title}" (${item.date})?`)) return;
+          await deleteDoc(doc(db, 'vaults', VAULT_ID, 'intern_logs', item.id));
+          await refreshInternship();
+        });
+
+        listEl.appendChild(card);
+      });
+    }
+
+    document.getElementById('internSearchInput').addEventListener('input', renderInternLogsList);
+
+    document.getElementById('addInternLogForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('internLogStatus');
+      const photos = [...document.querySelectorAll('#internPhotoRows .intern-photo-url')]
+        .map(el => el.value.trim())
+        .filter(Boolean);
+
+      statusEl.textContent = 'Menyimpan log...';
+      try {
+        await addDoc(internLogsCol(), {
+          date: document.getElementById('internLogDate').value,
+          title: document.getElementById('internLogTitle').value.trim(),
+          notes: document.getElementById('internLogNotes').value.trim(),
+          photos,
+          createdAt: Date.now()
+        });
+        e.target.reset();
+        resetInternPhotoRows();
+        statusEl.textContent = 'Log harian disimpan!';
+        setTimeout(() => (statusEl.textContent = ''), 2000);
+        await refreshInternship();
+      } catch (err) {
+        statusEl.textContent = `Ralat: ${err.message}`;
+      }
+    });
+
+    async function refreshInternship() {
+      try {
+        const [metaSnap, logsSnap] = await Promise.all([
+          getDoc(companyMetaDoc()),
+          getDocs(query(internLogsCol(), orderBy('date', 'desc')))
+        ]);
+        if (metaSnap.exists()) cachedCompanyMeta = { ...cachedCompanyMeta, ...metaSnap.data() };
+        cachedInternLogs = logsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (err) {
+        document.getElementById('internLogsList').innerHTML = `<div class="empty-state">Ralat: ${err.message}</div>`;
+        return;
+      }
+      renderCompanyUI();
+      renderInternLogsList();
+    }
+
+    // --- PHONES & MEMBERS ---
     function addNewMemberPhoneRow(label = 'Utama', number = '') {
       const container = document.getElementById('newMemberPhonesContainer');
       const row = document.createElement('div');
@@ -1098,10 +1419,7 @@
       addNewMemberPhoneRow(defaultLabels[count] || `No. ${count + 1}`, '');
     });
 
-    document.getElementById('resetMemberFormBtn').addEventListener('click', () => {
-      setTimeout(resetNewMemberPhones, 0);
-    });
-
+    document.getElementById('resetMemberFormBtn').addEventListener('click', () => setTimeout(resetNewMemberPhones, 0));
     resetNewMemberPhones();
 
     function normalizePhones(member) {
@@ -1112,28 +1430,11 @@
 
     function formatDocMeta(docData) {
       const dateStr = new Date(docData.createdAt || Date.now()).toLocaleDateString('ms-MY');
-      const cleanLabel = docData.fileName && docData.fileName.toLowerCase() !== 'google drive'
-        ? docData.fileName.trim()
-        : '';
+      const cleanLabel = docData.fileName && docData.fileName.toLowerCase() !== 'google drive' ? docData.fileName.trim() : '';
       return cleanLabel ? `${cleanLabel} • ${dateStr}` : dateStr;
     }
 
-    function getDriveFileId(url) {
-      const m = (url || '').match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || (url || '').match(/[?&]id=([a-zA-Z0-9_-]+)/);
-      return m ? m[1] : null;
-    }
-
-    function getDriveDownloadUrl(url) {
-      const id = getDriveFileId(url);
-      return id ? `https://drive.google.com/uc?export=download&id=${id}` : url;
-    }
-
-    function getDriveImageUrl(url) {
-      if (!url) return '';
-      const id = getDriveFileId(url);
-      return id ? `https://lh3.googleusercontent.com/d/${id}` : url;
-    }
-
+    // --- RESULTS ---
     function renderAcademicMetaUI() {
       document.getElementById('metaMatrik').textContent = cachedAcademicMeta.matric || '-';
       document.getElementById('metaMuet').textContent = cachedAcademicMeta.muet || '-';
@@ -1159,9 +1460,7 @@
         col.className = 'gpa-bar-col';
         col.innerHTML = `
           <div class="gpa-bar-num">${hasVal ? val.toFixed(2) : '-'}</div>
-          <div class="gpa-bar-wrap">
-            <div class="gpa-bar-fill" style="height:${pct}%;"></div>
-          </div>
+          <div class="gpa-bar-wrap"><div class="gpa-bar-fill" style="height:${pct}%;"></div></div>
           <div class="gpa-bar-lbl">S${sem}</div>
         `;
         chart.appendChild(col);
@@ -1323,6 +1622,7 @@
       }
     }
 
+    // --- MEMBERS & DOCS ---
     function fillEditMemberForm(memberId) {
       const m = cachedMembers.find(item => item.id === memberId);
       if (!m) {
@@ -1338,13 +1638,8 @@
       document.getElementById('editMemberRelation').value = m.relation || '';
     }
 
-    document.getElementById('editMemberSelect').addEventListener('change', (e) => {
-      fillEditMemberForm(e.target.value);
-    });
-
-    document.getElementById('reloadEditMemberBtn').addEventListener('click', () => {
-      fillEditMemberForm(document.getElementById('editMemberSelect').value);
-    });
+    document.getElementById('editMemberSelect').addEventListener('change', (e) => fillEditMemberForm(e.target.value));
+    document.getElementById('reloadEditMemberBtn').addEventListener('click', () => fillEditMemberForm(document.getElementById('editMemberSelect').value));
 
     document.getElementById('editMemberForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1409,9 +1704,7 @@
       });
     }
 
-    document.getElementById('phoneMemberSelect').addEventListener('change', (e) => {
-      renderExistingPhonesManager(e.target.value);
-    });
+    document.getElementById('phoneMemberSelect').addEventListener('change', (e) => renderExistingPhonesManager(e.target.value));
 
     document.getElementById('addPhoneToMemberForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1482,9 +1775,7 @@
         const prevManageVal = manageDocsSelect.value;
         const prevPhoneVal = phoneMemberSelect.value;
         const prevEditVal = editMemberSelect.value;
-        const optionsHtml = cachedMembers
-          .map(m => `<option value="${m.id}">${m.nick} (${m.ic || '-'})</option>`)
-          .join('');
+        const optionsHtml = cachedMembers.map(m => `<option value="${m.id}">${m.nick} (${m.ic || '-'})</option>`).join('');
 
         uploadSelect.innerHTML = optionsHtml;
         manageDocsSelect.innerHTML = optionsHtml;
@@ -1577,21 +1868,8 @@
         return;
       }
 
-      const openIcon = `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-          <polyline points="15 3 21 3 21 9"></polyline>
-          <line x1="10" y1="14" x2="21" y2="3"></line>
-        </svg>
-      `;
-
-      const downloadIcon = `
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-      `;
+      const openIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
+      const downloadIcon = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`;
 
       listEl.innerHTML = '';
       docs.forEach(d => {
@@ -1649,16 +1927,12 @@
       });
     }
 
-    document.getElementById('manageDocsMemberSelect').addEventListener('change', (e) => {
-      renderManageDocs(e.target.value);
-    });
+    document.getElementById('manageDocsMemberSelect').addEventListener('change', (e) => renderManageDocs(e.target.value));
 
     async function deleteMember(memberId, nick) {
       if (!confirm(`Padam profil "${nick}" bersama semua pautan dokumen?`)) return;
       const qDocs = await getDocs(query(docsCol(), where('memberId', '==', memberId)));
-      for (const d of qDocs.docs) {
-        await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', d.id));
-      }
+      for (const d of qDocs.docs) await deleteDoc(doc(db, 'vaults', VAULT_ID, 'documents', d.id));
       await deleteDoc(doc(db, 'vaults', VAULT_ID, 'members', memberId));
       await refreshAllData();
     }
@@ -1679,8 +1953,7 @@
       btn.disabled = true;
       statusEl.textContent = 'Menyimpan ke Firestore...';
 
-      const phoneRows = [...document.querySelectorAll('#newMemberPhonesContainer .phone-row-input')];
-      const phones = phoneRows
+      const phones = [...document.querySelectorAll('#newMemberPhonesContainer .phone-row-input')]
         .map(row => ({
           label: row.querySelector('.new-phone-label').value.trim() || 'Utama',
           number: row.querySelector('.new-phone-number').value.trim()
@@ -1721,14 +1994,7 @@
       statusEl.textContent = 'Menyimpan pautan...';
 
       try {
-        await addDoc(docsCol(), {
-          memberId,
-          title,
-          fileName: '',
-          url,
-          createdAt: Date.now()
-        });
-
+        await addDoc(docsCol(), { memberId, title, fileName: '', url, createdAt: Date.now() });
         e.target.reset();
         statusEl.textContent = 'Berjaya disimpan!';
         setTimeout(() => (statusEl.textContent = ''), 2500);
@@ -1743,6 +2009,7 @@
 
     refreshAllData();
     refreshResults();
+    refreshInternship();
   </script>
 </body>
 </html>
