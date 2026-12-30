@@ -849,7 +849,7 @@
       </section>
     </div>
 
-    <!-- INTERNSHIP -->
+    <!-- INTERNSHIP (Paparan Syarikat + Log Harian, Gambar & Nota Sahaja) -->
     <div class="page-section" id="page-intern">
       <section class="status-card">
         <div class="skew-icon">
@@ -862,7 +862,7 @@
           <div class="status-label">INDUSTRIAL TRAINING</div>
           <h1 class="status-title">INTERNSHIP LOG</h1>
           <p class="status-desc">
-            Profil syarikat, logo, tempoh intern, dan gambar tugasan harian untuk rujukan report.
+            Log harian, gambar tugasan, dan nota report. Info syarikat boleh diedit di Setting.
           </p>
         </div>
       </section>
@@ -870,7 +870,7 @@
       <section class="details-card">
         <div class="details-header">
           <h2 class="details-title">Info Syarikat</h2>
-          <button type="button" class="mini-btn" id="toggleCompanyFormBtn">Edit</button>
+          <button type="button" class="mini-btn" id="goInternSettingBtn">Edit di Setting &rsaquo;</button>
         </div>
 
         <div class="company-banner">
@@ -884,65 +884,11 @@
             <div class="status-label" style="margin-top:4px;" id="internDurationText">Tempoh: -</div>
           </div>
         </div>
-
-        <form id="companyMetaForm" class="sem-editor">
-          <div class="form-group" style="margin:0;">
-            <label for="internCompanyInput">Nama Syarikat</label>
-            <input type="text" id="internCompanyInput" placeholder="Contoh: Euden Technology (M) Sdn Bhd" />
-          </div>
-          <div class="form-group" style="margin:0;">
-            <label for="internLogoInput">Link Logo Syarikat (Google Drive / URL)</label>
-            <input type="url" id="internLogoInput" placeholder="https://drive.google.com/file/d/..." />
-          </div>
-          <div class="btn-row" style="margin:0;">
-            <div class="form-group" style="margin:0;">
-              <label for="internStartInput">Tarikh Mula (YYYY-MM-DD)</label>
-              <div class="date-input-wrap">
-                <input type="text" id="internStartInput" inputmode="numeric" placeholder="2026-06-01" maxlength="10" />
-                <label class="date-picker-btn" title="Pilih dari kalendar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <input type="date" id="internStartPicker" tabindex="-1" />
-                </label>
-              </div>
-            </div>
-            <div class="form-group" style="margin:0;">
-              <label for="internEndInput">Tarikh Tamat (YYYY-MM-DD)</label>
-              <div class="date-input-wrap">
-                <input type="text" id="internEndInput" inputmode="numeric" placeholder="2026-11-15" maxlength="10" />
-                <label class="date-picker-btn" title="Pilih dari kalendar">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                  <input type="date" id="internEndPicker" tabindex="-1" />
-                </label>
-              </div>
-            </div>
-          </div>
-          <div class="quick-chips">
-            <button type="button" class="mini-btn" id="presetStartToday">Mula: Hari Ini</button>
-            <button type="button" class="mini-btn" id="presetEnd16w">+16 Minggu</button>
-            <button type="button" class="mini-btn" id="presetEnd24w">+24 Minggu</button>
-            <button type="button" class="mini-btn" id="presetEnd6m">+6 Bulan</button>
-          </div>
-          <div class="btn-row" style="margin:0;">
-            <button type="submit" class="btn-skew primary"><span>Simpan Syarikat</span></button>
-            <button type="button" class="btn-skew" id="cancelCompanyFormBtn"><span>Batal</span></button>
-          </div>
-          <div class="toast" id="companyMetaToast"></div>
-        </form>
       </section>
 
       <section class="highlight-card">
         <div class="highlight-header">
-          <strong>+ Log Harian Intern:</strong> tambah tarikh, tugasan, dan berbilang gambar hari tersebut.
+          <strong>+ Log Harian Intern:</strong> tambah tarikh, tugasan, nota, dan berbilang gambar hari tersebut.
         </div>
         <form id="addInternLogForm">
           <div class="btn-row" style="margin:0 0 12px;">
@@ -1081,8 +1027,69 @@
         <div>
           <div class="status-label">PENGURUSAN DATA</div>
           <h1 class="status-title">SETTING</h1>
-          <p class="status-desc">Tambah &amp; edit ahli, urus nombor telefon, simpan link dokumen, dan padam rekod.</p>
+          <p class="status-desc">Edit info syarikat intern, tambah &amp; edit ahli, urus telefon, link dokumen, dan padam rekod.</p>
         </div>
+      </section>
+
+      <!-- Edit Info Syarikat Internship di Setting -->
+      <section class="highlight-card">
+        <div class="highlight-header">
+          <strong>Edit Info Syarikat Internship:</strong> nama syarikat, logo, tarikh mula/tamat, dan pintasan tempoh.
+        </div>
+        <form id="companyMetaForm">
+          <div class="form-group">
+            <label for="internCompanyInput">Nama Syarikat</label>
+            <input type="text" id="internCompanyInput" placeholder="Contoh: Euden Technology (M) Sdn Bhd" />
+          </div>
+          <div class="form-group">
+            <label for="internLogoInput">Link Logo Syarikat (Google Drive / URL)</label>
+            <input type="url" id="internLogoInput" placeholder="https://drive.google.com/file/d/..." />
+          </div>
+          <div class="btn-row" style="margin:0;">
+            <div class="form-group" style="margin:0;">
+              <label for="internStartInput">Tarikh Mula (YYYY-MM-DD)</label>
+              <div class="date-input-wrap">
+                <input type="text" id="internStartInput" inputmode="numeric" placeholder="2026-06-01" maxlength="10" />
+                <label class="date-picker-btn" title="Pilih dari kalendar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <input type="date" id="internStartPicker" tabindex="-1" />
+                </label>
+              </div>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="internEndInput">Tarikh Tamat (YYYY-MM-DD)</label>
+              <div class="date-input-wrap">
+                <input type="text" id="internEndInput" inputmode="numeric" placeholder="2026-11-15" maxlength="10" />
+                <label class="date-picker-btn" title="Pilih dari kalendar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                  <input type="date" id="internEndPicker" tabindex="-1" />
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="quick-chips">
+            <button type="button" class="mini-btn" id="presetStartToday">Mula: Hari Ini</button>
+            <button type="button" class="mini-btn" id="presetEnd16w">+16 Minggu</button>
+            <button type="button" class="mini-btn" id="presetEnd24w">+24 Minggu</button>
+            <button type="button" class="mini-btn" id="presetEnd6m">+6 Bulan</button>
+          </div>
+          <div class="doc-meta" id="settingInternDurationPreview" style="margin-top:8px;">Tempoh: -</div>
+          <div class="btn-row">
+            <button type="submit" class="btn-skew primary"><span>Simpan Syarikat</span></button>
+            <button type="button" class="btn-skew" id="reloadCompanyFormBtn"><span>Muat Semula</span></button>
+          </div>
+          <div class="toast" id="companyMetaToast"></div>
+        </form>
       </section>
 
       <section class="details-card">
@@ -1290,6 +1297,7 @@
     overlay.addEventListener('click', () => toggleSidebar(false));
     document.getElementById('logoHome').addEventListener('click', () => showPage('home'));
     document.getElementById('backToHomeBtn').addEventListener('click', () => showPage('home'));
+    document.getElementById('goInternSettingBtn').addEventListener('click', () => showPage('setting'));
 
     navItems.forEach(item => {
       item.addEventListener('click', () => {
@@ -1367,6 +1375,14 @@
       return formatIsoDate(base);
     }
 
+    function updateCompanyDurationPreviews() {
+      const startVal = document.getElementById('internStartInput').value;
+      const endVal = document.getElementById('internEndInput').value;
+      const text = computeDurationText(startVal, endVal);
+      document.getElementById('internDurationText').textContent = text;
+      document.getElementById('settingInternDurationPreview').textContent = text;
+    }
+
     function bindDatePair(textId, pickerId) {
       const txt = document.getElementById(textId);
       const picker = document.getElementById(pickerId);
@@ -1375,12 +1391,7 @@
       picker.addEventListener('change', () => {
         if (picker.value) {
           txt.value = picker.value;
-          if (textId === 'internStartInput' || textId === 'internEndInput') {
-            document.getElementById('internDurationText').textContent = computeDurationText(
-              document.getElementById('internStartInput').value,
-              document.getElementById('internEndInput').value
-            );
-          }
+          if (textId === 'internStartInput' || textId === 'internEndInput') updateCompanyDurationPreviews();
         }
       });
 
@@ -1395,12 +1406,7 @@
         txt.value = formatted;
         if (isValidIsoDate(formatted)) {
           picker.value = formatted;
-          if (textId === 'internStartInput' || textId === 'internEndInput') {
-            document.getElementById('internDurationText').textContent = computeDurationText(
-              document.getElementById('internStartInput').value,
-              document.getElementById('internEndInput').value
-            );
-          }
+          if (textId === 'internStartInput' || textId === 'internEndInput') updateCompanyDurationPreviews();
         }
       });
     }
@@ -1413,10 +1419,7 @@
       const today = formatIsoDate(new Date());
       document.getElementById('internStartInput').value = today;
       document.getElementById('internStartPicker').value = today;
-      document.getElementById('internDurationText').textContent = computeDurationText(
-        today,
-        document.getElementById('internEndInput').value
-      );
+      updateCompanyDurationPreviews();
     });
 
     document.getElementById('presetEnd16w').addEventListener('click', () => {
@@ -1424,7 +1427,7 @@
       const endVal = addDaysToIso(startVal, 16 * 7 - 1);
       document.getElementById('internEndInput').value = endVal;
       document.getElementById('internEndPicker').value = endVal;
-      document.getElementById('internDurationText').textContent = computeDurationText(startVal, endVal);
+      updateCompanyDurationPreviews();
     });
 
     document.getElementById('presetEnd24w').addEventListener('click', () => {
@@ -1432,7 +1435,7 @@
       const endVal = addDaysToIso(startVal, 24 * 7 - 1);
       document.getElementById('internEndInput').value = endVal;
       document.getElementById('internEndPicker').value = endVal;
-      document.getElementById('internDurationText').textContent = computeDurationText(startVal, endVal);
+      updateCompanyDurationPreviews();
     });
 
     document.getElementById('presetEnd6m').addEventListener('click', () => {
@@ -1440,7 +1443,7 @@
       const endVal = addMonthsToIso(startVal, 6);
       document.getElementById('internEndInput').value = endVal;
       document.getElementById('internEndPicker').value = endVal;
-      document.getElementById('internDurationText').textContent = computeDurationText(startVal, endVal);
+      updateCompanyDurationPreviews();
     });
 
     document.getElementById('logDateToday').addEventListener('click', () => {
@@ -1472,7 +1475,7 @@
         ? `${cachedCompanyMeta.startDate || '?'} hingga ${cachedCompanyMeta.endDate || '?'}`
         : 'Tarikh mula - tamat';
       document.getElementById('internDateRange').textContent = range;
-      document.getElementById('internDurationText').textContent = computeDurationText(cachedCompanyMeta.startDate, cachedCompanyMeta.endDate);
+      updateCompanyDurationPreviews();
 
       const logoImg = document.getElementById('companyLogoImg');
       const placeholder = document.getElementById('companyLogoPlaceholder');
@@ -1502,13 +1505,10 @@
       openLightbox(getDriveImageUrl(cachedCompanyMeta.logoUrl), cachedCompanyMeta.logoUrl);
     });
 
-    document.getElementById('toggleCompanyFormBtn').addEventListener('click', () => {
-      document.getElementById('companyMetaForm').classList.toggle('open');
-    });
-
-    document.getElementById('cancelCompanyFormBtn').addEventListener('click', () => {
+    document.getElementById('reloadCompanyFormBtn').addEventListener('click', () => {
       renderCompanyUI();
-      document.getElementById('companyMetaForm').classList.remove('open');
+      document.getElementById('companyMetaToast').textContent = 'Dimuat semula.';
+      setTimeout(() => (document.getElementById('companyMetaToast').textContent = ''), 1500);
     });
 
     document.getElementById('companyMetaForm').addEventListener('submit', async (e) => {
@@ -1537,7 +1537,6 @@
         await setDoc(companyMetaDoc(), payload, { merge: true });
         cachedCompanyMeta = payload;
         renderCompanyUI();
-        document.getElementById('companyMetaForm').classList.remove('open');
         toast.textContent = 'Disimpan!';
         setTimeout(() => (toast.textContent = ''), 2000);
       } catch (err) {
