@@ -194,12 +194,13 @@
       padding: 20px;
       display: flex;
       gap: 16px;
-      align-items: flex-start;
+      align-items: center;
     }
 
     .skew-icon {
-      min-width: 58px;
-      height: 58px;
+      min-width: 64px;
+      width: 64px;
+      height: 64px;
       background: var(--purple);
       border-radius: 10px;
       transform: skewX(-10deg);
@@ -208,6 +209,12 @@
       justify-content: center;
       box-shadow: 0 0 20px var(--purple-glow);
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .skew-icon.has-logo {
+      background: #0d0d12;
+      border: 1.5px solid rgba(168, 85, 247, 0.65);
     }
 
     .skew-icon svg {
@@ -217,6 +224,15 @@
       stroke: #09090b;
       stroke-width: 2.5;
       fill: none;
+    }
+
+    .skew-icon img {
+      transform: skewX(10deg);
+      width: 112%;
+      height: 112%;
+      object-fit: contain;
+      padding: 6px;
+      cursor: zoom-in;
     }
 
     .status-label {
@@ -231,16 +247,25 @@
 
     .status-title {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.75rem;
+      font-size: 1.55rem;
       font-weight: 700;
       font-style: italic;
-      line-height: 1.08;
+      line-height: 1.1;
       text-transform: uppercase;
       margin-bottom: 6px;
       word-break: break-word;
     }
 
     .status-desc { font-size: 0.85rem; color: #d4d4d8; line-height: 1.45; }
+
+    .status-meta-sub {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--purple-bright);
+      margin-top: 4px;
+      letter-spacing: 0.04em;
+    }
 
     .highlight-card {
       background: rgba(168, 85, 247, 0.05);
@@ -616,37 +641,6 @@
 
     .sem-editor.open { display: flex; }
 
-    .company-banner {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      background: #121218;
-      border: 1px solid var(--border-dim);
-      border-radius: 10px;
-      padding: 14px;
-    }
-
-    .company-logo-box {
-      width: 68px;
-      height: 68px;
-      border-radius: 10px;
-      border: 1px dashed rgba(168, 85, 247, 0.5);
-      background: #0a0a0e;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-      cursor: zoom-in;
-    }
-
-    .company-logo-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      padding: 4px;
-    }
-
     .photo-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -851,37 +845,19 @@
 
     <!-- INTERNSHIP -->
     <div class="page-section" id="page-intern">
-      <section class="status-card">
-        <div class="skew-icon">
-          <svg viewBox="0 0 24 24">
+      <section class="status-card" id="internHeroCard">
+        <div class="skew-icon" id="internHeroLogoBox" title="Klik untuk buka logo">
+          <svg id="internHeroFallbackIcon" viewBox="0 0 24 24">
             <rect x="2" y="7" width="20" height="14" rx="2"></rect>
             <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"></path>
           </svg>
+          <img id="internHeroLogoImg" src="" alt="Logo Syarikat" style="display:none;" />
         </div>
-        <div>
+        <div style="flex:1; min-width:0;">
           <div class="status-label">INDUSTRIAL TRAINING</div>
-          <h1 class="status-title">INTERNSHIP LOG</h1>
-          <p class="status-desc">
-            Log harian, gambar tugasan, dan nota report.
-          </p>
-        </div>
-      </section>
-
-      <section class="details-card">
-        <div class="details-header">
-          <h2 class="details-title">Info Syarikat</h2>
-        </div>
-
-        <div class="company-banner">
-          <div class="company-logo-box" id="companyLogoBox" title="Klik untuk buka logo">
-            <span class="doc-meta" id="companyLogoPlaceholder">LOGO</span>
-            <img id="companyLogoImg" src="" alt="Logo Syarikat" style="display:none;" />
-          </div>
-          <div style="flex:1; min-width:0;">
-            <div class="doc-name" id="internCompanyName">Belum ditetapkan</div>
-            <div class="doc-meta" id="internDateRange">Tarikh mula - tamat</div>
-            <div class="status-label" style="margin-top:4px;" id="internDurationText">Tempoh: -</div>
-          </div>
+          <h1 class="status-title" id="internCompanyName">INTERNSHIP LOG</h1>
+          <p class="status-desc" id="internDateRange">Tarikh mula - tamat</p>
+          <div class="status-meta-sub" id="internDurationText">Tempoh: -</div>
         </div>
       </section>
 
@@ -1345,7 +1321,6 @@
       return id ? `https://lh3.googleusercontent.com/d/${id}` : url;
     }
 
-    // --- DATE HELPERS ---
     function formatIsoDate(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -1472,23 +1447,31 @@
       document.getElementById('internLogPicker').value = yest;
     });
 
-    // --- INTERNSHIP ---
     function renderCompanyUI() {
-      document.getElementById('internCompanyName').textContent = cachedCompanyMeta.companyName || 'Belum ditetapkan';
+      document.getElementById('internCompanyName').textContent = cachedCompanyMeta.companyName || 'INTERNSHIP LOG';
       const range = (cachedCompanyMeta.startDate || cachedCompanyMeta.endDate)
         ? `${cachedCompanyMeta.startDate || '?'} hingga ${cachedCompanyMeta.endDate || '?'}`
-        : 'Tarikh mula - tamat';
+        : 'Log harian, gambar tugasan, dan nota report.';
       document.getElementById('internDateRange').textContent = range;
 
-      const logoImg = document.getElementById('companyLogoImg');
-      const placeholder = document.getElementById('companyLogoPlaceholder');
+      const logoBox = document.getElementById('internHeroLogoBox');
+      const logoImg = document.getElementById('internHeroLogoImg');
+      const fallbackIcon = document.getElementById('internHeroFallbackIcon');
+
       if (cachedCompanyMeta.logoUrl) {
         logoImg.src = getDriveImageUrl(cachedCompanyMeta.logoUrl);
         logoImg.style.display = 'block';
-        placeholder.style.display = 'none';
+        fallbackIcon.style.display = 'none';
+        logoBox.classList.add('has-logo');
+        logoImg.onerror = () => {
+          logoImg.style.display = 'none';
+          fallbackIcon.style.display = 'block';
+          logoBox.classList.remove('has-logo');
+        };
       } else {
         logoImg.style.display = 'none';
-        placeholder.style.display = 'block';
+        fallbackIcon.style.display = 'block';
+        logoBox.classList.remove('has-logo');
       }
 
       document.getElementById('internCompanyInput').value = cachedCompanyMeta.companyName || '';
@@ -1504,7 +1487,7 @@
       updateCompanyDurationPreviews();
     }
 
-    document.getElementById('companyLogoBox').addEventListener('click', () => {
+    document.getElementById('internHeroLogoBox').addEventListener('click', () => {
       if (!cachedCompanyMeta.logoUrl) return;
       openLightbox(getDriveImageUrl(cachedCompanyMeta.logoUrl), cachedCompanyMeta.logoUrl);
     });
@@ -1684,7 +1667,6 @@
       renderInternLogsList();
     }
 
-    // --- PHONES & MEMBERS ---
     function addNewMemberPhoneRow(label = 'Utama', number = '') {
       const container = document.getElementById('newMemberPhonesContainer');
       const row = document.createElement('div');
@@ -1727,7 +1709,6 @@
       return cleanLabel ? `${cleanLabel} • ${dateStr}` : dateStr;
     }
 
-    // --- RESULTS ---
     function renderAcademicMetaUI() {
       document.getElementById('metaMatrik').textContent = cachedAcademicMeta.matric || '-';
       document.getElementById('metaMuet').textContent = cachedAcademicMeta.muet || '-';
@@ -1915,7 +1896,6 @@
       }
     }
 
-    // --- MEMBERS & DOCS ---
     function fillEditMemberForm(memberId) {
       const m = cachedMembers.find(item => item.id === memberId);
       if (!m) {
