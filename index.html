@@ -641,20 +641,27 @@
 
     .sem-editor.open { display: flex; }
 
-    .photo-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .photo-strip {
+      display: flex;
       gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(168, 85, 247, 0.5) transparent;
     }
 
     .photo-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
+      flex: 0 0 168px;
+      width: 168px;
+      height: 118px;
       object-fit: cover;
       border-radius: 8px;
       border: 1px solid var(--border-dim);
       background: #0a0a0e;
       cursor: zoom-in;
+      scroll-snap-align: start;
     }
 
     .lightbox {
@@ -898,7 +905,7 @@
           <div class="form-group">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <label style="margin:0;">Gambar Hari Ini (Link Drive)</label>
-              <button type="button" class="mini-btn" id="addInternPhotoBtn">+ Tambah Gambar</button>
+              <button type="button" class="mini-btn" id="addInternPhotoBtn">+ Add</button>
             </div>
             <div id="internPhotoRows"></div>
           </div>
@@ -1588,7 +1595,7 @@
           </div>
           ${item.notes ? `<div class="sem-note">${esc(item.notes)}</div>` : ''}
           ${photos.length ? `
-            <div class="photo-grid-3">
+            <div class="photo-strip">
               ${photos.map(u => `<img class="photo-thumb" src="${esc(getDriveImageUrl(u))}" data-raw="${esc(u)}" alt="Gambar intern" loading="lazy" onerror="this.style.opacity='0.35'" />`).join('')}
             </div>
           ` : ''}
