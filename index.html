@@ -13,7 +13,7 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0d'/%3E%3Crect x='8' y='8' width='48' height='48' rx='10' fill='%23a855f7'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='26' fill='%2309090b'%3EAI%3C/text%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%230a0a0d'/%3E%3Crect x='22' y='22' width='136' height='136' rx='26' fill='%23a855f7'/%3E%3Ctext x='90' y='115' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-style='italic' font-size='72' fill='%2309090b'%3EAI%3C/text%3E%3C/svg%3E" />
-  <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22AhmadInfo%22%2C%22short_name%22%3A%22AhmadInfo%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070709%22%2C%22theme_color%22%3A%22%230a0a0d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%253E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2714%27%2520fill%3D%27%230a0a0d%27%2F%3E%253Crect%2520x%3D%278%27%2520y%3D%278%27%2520width%3D%2748%27%2520height%3D%2748%27%2520rx%3D%2710%27%2520fill%3D%27%23a855f7%27%2F%3E%253Ctext%2520x%3D%2732%27%2520y%3D%2741%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27900%27%2520font-style%3D%27italic%27%2520font-size%3D%2726%27%2520fill%3D%27%2309090b%27%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%3D%22192x192%20512x512%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%2C%22purpose%3D%22any%22%7D%5D%7D' />
+  <link rel="manifest" href='data:application/manifest+json,%7B%22name%22%3A%22AhmadInfo%22%2C%22short_name%22%3A%22AhmadInfo%22%2C%22start_url%22%3A%22.%2F%22%2C%22scope%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23070709%22%2C%22theme_color%22%3A%22%230a0a0d%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%252064%252064%27%2F%3E%253Crect%2520width%3D%2764%27%2520height%3D%2764%27%2520rx%3D%2714%27%2520fill%3D%27%230a0a0d%27%2F%3E%253Crect%2520x%3D%278%27%2520y%3D%278%27%2520width%3D%2748%27%2520height%3D%2748%27%2520rx%3D%2710%27%2520fill%3D%27%23a855f7%27%2F%3E%253Ctext%2520x%3D%2732%27%2520y%3D%2741%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27Arial%2Csans-serif%27%2520font-weight%3D%27900%27%2520font-style%3D%27italic%27%2520font-size%3D%2726%27%2520fill%3D%27%2309090b%27%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%3D%22192x192%20512x512%22%2C%22type%3D%22image%2Fsvg%2Bxml%22%2C%22purpose%3D%22any%22%7D%5D%7D' />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -613,10 +613,12 @@
 
     .sem-gpa {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 700;
       font-style: italic;
       color: var(--purple-bright);
+      flex-shrink: 0;
+      text-align: right;
     }
 
     .sem-note { font-size: 0.84rem; color: #d4d4d8; line-height: 1.45; white-space: pre-line; }
@@ -662,6 +664,48 @@
       background: #0a0a0e;
       cursor: zoom-in;
       scroll-snap-align: start;
+    }
+
+    .wish-ring-wrap {
+      position: relative;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wish-ring-svg {
+      width: 64px;
+      height: 64px;
+      transform: rotate(-90deg);
+    }
+
+    .wish-ring-track {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.1);
+      stroke-width: 6;
+    }
+
+    .wish-ring-fill {
+      fill: none;
+      stroke: var(--purple-bright);
+      stroke-width: 6;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s ease;
+    }
+
+    .wish-ring-fill.done {
+      stroke: #22c55e;
+    }
+
+    .wish-ring-text {
+      position: absolute;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #fff;
     }
 
     .lightbox {
@@ -723,6 +767,7 @@
     <button class="nav-item active" data-target="home"><span>Home</span></button>
     <button class="nav-item" data-target="result"><span>Result</span></button>
     <button class="nav-item" data-target="intern"><span>Intern</span></button>
+    <button class="nav-item" data-target="wishlist"><span>Wishlist</span></button>
     <button class="nav-item" data-target="memories"><span>Memories</span></button>
     <button class="nav-item" data-target="setting"><span>Setting</span></button>
   </aside>
@@ -923,6 +968,56 @@
           </div>
           <div class="toast" id="internLogStatus"></div>
         </form>
+      </section>
+    </div>
+
+    <!-- WISHLIST / TABUNG KEINGINAN -->
+    <div class="page-section" id="page-wishlist">
+      <section class="status-card">
+        <div class="skew-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="status-label">SAVINGS GOAL</div>
+          <h1 class="status-title">TABUNG KEINGINAN</h1>
+          <p class="status-desc">Set harga barang &amp; tempoh hari — kiraan harian dan bulatan % dikemas kini automatik.</p>
+        </div>
+      </section>
+
+      <section class="highlight-card">
+        <div class="highlight-header">
+          <strong>+ Cipta Tabung Baru:</strong> masukkan nama barang, harga sasaran, dan berapa hari.
+        </div>
+        <form id="addWishlistForm">
+          <div class="form-group">
+            <label for="wishTitle">Nama Barang</label>
+            <input type="text" id="wishTitle" placeholder="Contoh: Helmet / SSD / Kasut" required />
+          </div>
+          <div class="btn-row" style="margin:0 0 12px;">
+            <div class="form-group" style="margin:0;">
+              <label for="wishTarget">Harga Sasaran (RM)</label>
+              <input type="number" id="wishTarget" min="1" step="0.01" placeholder="Contoh: 300" required />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label for="wishDays">Tempoh (Hari)</label>
+              <input type="number" id="wishDays" min="1" step="1" placeholder="Contoh: 60" required />
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn-skew primary"><span>Simpan Tabung</span></button>
+            <button type="reset" class="btn-skew"><span>Kosongkan</span></button>
+          </div>
+          <div class="toast" id="wishStatus"></div>
+        </form>
+      </section>
+
+      <section class="details-card">
+        <div class="details-header">
+          <h2 class="details-title">Senarai Tabung</h2>
+        </div>
+        <div id="wishlistContainer" class="family-grid"></div>
       </section>
     </div>
 
@@ -1309,6 +1404,7 @@
     const docsCol = () => collection(db, 'vaults', VAULT_ID, 'documents');
     const resultsCol = () => collection(db, 'vaults', VAULT_ID, 'results');
     const internLogsCol = () => collection(db, 'vaults', VAULT_ID, 'intern_logs');
+    const wishlistCol = () => collection(db, 'vaults', VAULT_ID, 'wishlist');
     const academicMetaDoc = () => doc(db, 'vaults', VAULT_ID, 'meta', 'academic');
     const companyMetaDoc = () => doc(db, 'vaults', VAULT_ID, 'meta', 'internship');
 
@@ -1673,6 +1769,114 @@
       renderCompanyUI();
       renderInternLogsList();
     }
+
+    function calcWishlistStats(item) {
+      const target = Number(item.targetAmount) || 0;
+      const saved = Number(item.savedAmount) || 0;
+      const totalDays = Math.max(1, Number(item.days) || 1);
+      const startMs = item.createdAt || Date.now();
+      const elapsedDays = Math.max(0, Math.floor((Date.now() - startMs) / 86400000));
+      const daysLeft = Math.max(1, totalDays - elapsedDays);
+      const remaining = Math.max(0, target - saved);
+
+      const baseDaily = target / totalDays;
+      const adjustedDaily = remaining / daysLeft;
+      const pct = target > 0 ? Math.min(100, (saved / target) * 100) : 0;
+
+      return { target, saved, remaining, totalDays, daysLeft, baseDaily, adjustedDaily, pct };
+    }
+
+    async function refreshWishlist() {
+      const box = document.getElementById('wishlistContainer');
+      if (!box) return;
+      try {
+        const snap = await getDocs(query(wishlistCol(), orderBy('createdAt', 'desc')));
+        const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        if (!items.length) {
+          box.innerHTML = '<div class="empty-state">Belum ada tabung keinginan.</div>';
+          return;
+        }
+        box.innerHTML = '';
+        const radius = 26;
+        const circumference = 2 * Math.PI * radius;
+
+        items.forEach(item => {
+          const s = calcWishlistStats(item);
+          const dashOffset = circumference - (s.pct / 100) * circumference;
+          const isDone = s.pct >= 100;
+
+          const card = document.createElement('div');
+          card.className = 'sem-card';
+          card.innerHTML = `
+            <div class="sem-top">
+              <div style="display:flex; align-items:center; gap:12px; min-width:0;">
+                <div class="wish-ring-wrap" aria-label="${s.pct.toFixed(0)}% tercapai">
+                  <svg class="wish-ring-svg" viewBox="0 0 64 64">
+                    <circle class="wish-ring-track" cx="32" cy="32" r="${radius}"></circle>
+                    <circle
+                      class="wish-ring-fill ${isDone ? 'done' : ''}"
+                      cx="32"
+                      cy="32"
+                      r="${radius}"
+                      stroke-dasharray="${circumference.toFixed(2)}"
+                      stroke-dashoffset="${dashOffset.toFixed(2)}"
+                    ></circle>
+                  </svg>
+                  <span class="wish-ring-text">${s.pct.toFixed(0)}%</span>
+                </div>
+                <div style="min-width:0;">
+                  <div class="family-nick">${esc(item.title)}</div>
+                  <div class="doc-meta">Terkumpul RM ${s.saved.toFixed(2)} / RM ${s.target.toFixed(2)}</div>
+                </div>
+              </div>
+              <div class="sem-gpa">${isDone ? 'TERCAPAI!' : `RM ${s.adjustedDaily.toFixed(2)}/hari`}</div>
+            </div>
+            <div class="doc-meta">Kiraan asal: RM ${s.baseDaily.toFixed(2)}/hari &bull; Baki hari: ${s.daysLeft} hari &bull; Kurang RM ${s.remaining.toFixed(2)}</div>
+            <div class="phone-row-input" style="grid-template-columns: 1fr auto auto; margin:4px 0 0;">
+              <input type="number" step="0.01" min="0.01" placeholder="Jumlah deposit (RM)" class="wish-dep-input" />
+              <button type="button" class="mini-btn wish-dep-btn">+ Deposit</button>
+              <button type="button" class="mini-btn danger wish-del-btn">Padam</button>
+            </div>
+          `;
+          card.querySelector('.wish-dep-btn').addEventListener('click', async () => {
+            const val = Number(card.querySelector('.wish-dep-input').value);
+            if (!val || val <= 0) return;
+            await updateDoc(doc(db, 'vaults', VAULT_ID, 'wishlist', item.id), {
+              savedAmount: s.saved + val
+            });
+            await refreshWishlist();
+          });
+          card.querySelector('.wish-del-btn').addEventListener('click', async () => {
+            if (!confirm(`Padam tabung "${item.title}"?`)) return;
+            await deleteDoc(doc(db, 'vaults', VAULT_ID, 'wishlist', item.id));
+            await refreshWishlist();
+          });
+          box.appendChild(card);
+        });
+      } catch (err) {
+        box.innerHTML = `<div class="empty-state">Ralat: ${esc(err.message)}</div>`;
+      }
+    }
+
+    document.getElementById('addWishlistForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('wishStatus');
+      const title = document.getElementById('wishTitle').value.trim();
+      const targetAmount = Number(document.getElementById('wishTarget').value);
+      const days = Number(document.getElementById('wishDays').value);
+      if (!title || targetAmount <= 0 || days <= 0) return;
+
+      statusEl.textContent = 'Menyimpan tabung...';
+      try {
+        await addDoc(wishlistCol(), { title, targetAmount, days, savedAmount: 0, createdAt: Date.now() });
+        e.target.reset();
+        statusEl.textContent = 'Tabung disimpan!';
+        setTimeout(() => (statusEl.textContent = ''), 2000);
+        await refreshWishlist();
+      } catch (err) {
+        statusEl.textContent = `Ralat: ${err.message}`;
+      }
+    });
 
     function addNewMemberPhoneRow(label = 'Utama', number = '') {
       const container = document.getElementById('newMemberPhonesContainer');
@@ -2291,7 +2495,8 @@
       await Promise.allSettled([
         refreshAllData(),
         refreshResults(),
-        refreshInternship()
+        refreshInternship(),
+        refreshWishlist()
       ]);
     }
 
