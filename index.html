@@ -849,7 +849,7 @@
       </section>
     </div>
 
-    <!-- INTERNSHIP (Paparan Syarikat + Log Harian, Gambar & Nota Sahaja) -->
+    <!-- INTERNSHIP -->
     <div class="page-section" id="page-intern">
       <section class="status-card">
         <div class="skew-icon">
@@ -862,7 +862,7 @@
           <div class="status-label">INDUSTRIAL TRAINING</div>
           <h1 class="status-title">INTERNSHIP LOG</h1>
           <p class="status-desc">
-            Log harian, gambar tugasan, dan nota report. Info syarikat boleh diedit di Setting.
+            Log harian, gambar tugasan, dan nota report.
           </p>
         </div>
       </section>
@@ -870,7 +870,6 @@
       <section class="details-card">
         <div class="details-header">
           <h2 class="details-title">Info Syarikat</h2>
-          <button type="button" class="mini-btn" id="goInternSettingBtn">Edit di Setting &rsaquo;</button>
         </div>
 
         <div class="company-banner">
@@ -1031,7 +1030,6 @@
         </div>
       </section>
 
-      <!-- Edit Info Syarikat Internship di Setting -->
       <section class="highlight-card">
         <div class="highlight-header">
           <strong>Edit Info Syarikat Internship:</strong> nama syarikat, logo, tarikh mula/tamat, dan pintasan tempoh.
@@ -1297,7 +1295,6 @@
     overlay.addEventListener('click', () => toggleSidebar(false));
     document.getElementById('logoHome').addEventListener('click', () => showPage('home'));
     document.getElementById('backToHomeBtn').addEventListener('click', () => showPage('home'));
-    document.getElementById('goInternSettingBtn').addEventListener('click', () => showPage('setting'));
 
     navItems.forEach(item => {
       item.addEventListener('click', () => {
@@ -1363,21 +1360,38 @@
       return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
     }
 
+    function isoToUtcMs(isoStr) {
+      if (!isValidIsoDate(isoStr)) return NaN;
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return Date.UTC(y, m - 1, d);
+    }
+
     function addDaysToIso(isoStr, daysToAdd) {
-      const base = isValidIsoDate(isoStr) ? new Date(`${isoStr}T00:00:00`) : new Date();
-      base.setDate(base.getDate() + daysToAdd);
-      return formatIsoDate(base);
+      const ms = isoToUtcMs(isoStr);
+      const base = Number.isNaN(ms) ? new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) : new Date(ms);
+      base.setUTCDate(base.getUTCDate() + daysToAdd);
+      return formatIsoDate(new Date(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate()));
     }
 
     function addMonthsToIso(isoStr, monthsToAdd) {
-      const base = isValidIsoDate(isoStr) ? new Date(`${isoStr}T00:00:00`) : new Date();
-      base.setMonth(base.getMonth() + monthsToAdd);
-      return formatIsoDate(base);
+      const ms = isoToUtcMs(isoStr);
+      const base = Number.isNaN(ms) ? new Date(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) : new Date(ms);
+      base.setUTCMonth(base.getUTCMonth() + monthsToAdd);
+      return formatIsoDate(new Date(base.getUTCFullYear(), base.getUTCMonth(), base.getUTCDate()));
+    }
+
+    function computeDurationText(startStr, endStr) {
+      const sMs = isoToUtcMs(startStr);
+      const eMs = isoToUtcMs(endStr);
+      if (Number.isNaN(sMs) || Number.isNaN(eMs) || eMs < sMs) return 'Tempoh: -';
+      const days = Math.round((eMs - sMs) / 86400000) + 1;
+      const weeks = (days / 7).toFixed(1);
+      return `Tempoh: ${days} hari (~${weeks} minggu)`;
     }
 
     function updateCompanyDurationPreviews() {
-      const startVal = document.getElementById('internStartInput').value;
-      const endVal = document.getElementById('internEndInput').value;
+      const startVal = document.getElementById('internStartInput').value.trim();
+      const endVal = document.getElementById('internEndInput').value.trim();
       const text = computeDurationText(startVal, endVal);
       document.getElementById('internDurationText').textContent = text;
       document.getElementById('settingInternDurationPreview').textContent = text;
@@ -1459,23 +1473,12 @@
     });
 
     // --- INTERNSHIP ---
-    function computeDurationText(startStr, endStr) {
-      if (!startStr || !endStr) return 'Tempoh: -';
-      const s = new Date(startStr);
-      const e = new Date(endStr);
-      if (Number.isNaN(s.getTime()) || Number.isNaN(e.getTime()) || e < s) return 'Tempoh: -';
-      const days = Math.round((e - s) / 86400000) + 1;
-      const weeks = (days / 7).toFixed(1);
-      return `Tempoh: ${days} hari (~${weeks} minggu)`;
-    }
-
     function renderCompanyUI() {
       document.getElementById('internCompanyName').textContent = cachedCompanyMeta.companyName || 'Belum ditetapkan';
       const range = (cachedCompanyMeta.startDate || cachedCompanyMeta.endDate)
         ? `${cachedCompanyMeta.startDate || '?'} hingga ${cachedCompanyMeta.endDate || '?'}`
         : 'Tarikh mula - tamat';
       document.getElementById('internDateRange').textContent = range;
-      updateCompanyDurationPreviews();
 
       const logoImg = document.getElementById('companyLogoImg');
       const placeholder = document.getElementById('companyLogoPlaceholder');
@@ -1498,6 +1501,7 @@
       if (isValidIsoDate(cachedCompanyMeta.endDate || '')) {
         document.getElementById('internEndPicker').value = cachedCompanyMeta.endDate;
       }
+      updateCompanyDurationPreviews();
     }
 
     document.getElementById('companyLogoBox').addEventListener('click', () => {
